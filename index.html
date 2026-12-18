@@ -4,8 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Tracte Digne: defensem el resident</title>
-<meta name="theme-color" content="#FAFAF8" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0B0D0C" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#0B0D0C">
 <link rel="icon" href="logo/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="logo/icona-32.png">
 <link rel="apple-touch-icon" href="logo/icona-180.png">
@@ -54,15 +53,19 @@ button,input,select,textarea{font:inherit;color:inherit}
 .btn.block{width:100%}
 .btn.danger{background:var(--red);border-color:var(--red);color:#fff}
 
-/* ---------- WEB ---------- */
-.topbar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+/* ---------- WEB (format inspirat en dacappo.app: franja fosca, títols a l'esquerra, regles negres) ---------- */
+.on-dark{--ink:#EDF2EE;--ink-2:#A5B0A8;--paper:#0B0D0C;--surface:#141917;--mist:#1A231E;--line:#26302A;--accent:#8DB59A;--accent-ink:#0B0D0C;--accent-deep:#A9CBB5;--btn:#8DB59A;--btn-ink:#0B0D0C;--btn-hover:#A9CBB5;--red:#FF8A80;--red-soft:#3A1C1F;color:var(--ink);background:var(--paper)}
+h1 .dot,h2 .dot{color:var(--accent)}
+.more{display:inline-block;margin-top:24px;color:var(--ink);font-weight:700;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+.more:hover{color:var(--accent)}
+.topbar{position:sticky;top:0;z-index:20;border-bottom:1px solid var(--line)}
 .topbar .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;color:var(--ink);text-decoration:none}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;color:var(--ink);text-decoration:none;letter-spacing:.01em}
 .mark{display:block;width:38px;flex:none}
 .mark img{display:block;width:100%;height:auto}
-.topnav{display:flex;align-items:center;gap:22px}
-.topnav a.link{color:var(--ink-2);text-decoration:none;font-size:16px}
-.topnav a.link:hover{color:var(--ink)}
+.topnav{display:flex;align-items:center;gap:26px}
+.topnav a.link{color:var(--ink);text-decoration:none;font-size:17px;font-weight:700}
+.topnav a.link:hover{color:var(--accent)}
 @media (max-width:760px){
   .topbar .wrap{height:auto;min-height:68px;flex-wrap:wrap;row-gap:0;padding-top:8px}
   .topnav{display:contents}
@@ -74,15 +77,19 @@ button,input,select,textarea{font:inherit;color:inherit}
 @media (max-width:380px){.topnav .links{gap:4px 8px}.topnav a.link{font-size:15px}.brand{font-size:18px;gap:8px}.topnav>.btn{padding:0 14px}}
 @media (max-width:350px){.topnav .links{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}}
 
-.hero{padding:72px 0 56px}
-.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
-@media (max-width:900px){.hero .wrap{grid-template-columns:1fr;gap:40px}.hero{padding-top:44px}}
-.hero h1{font-size:clamp(46px,7vw,84px);line-height:1;letter-spacing:-.02em;margin:0 0 24px;font-weight:700}
-.hero p.lead{font-size:21px;color:var(--ink-2);max-width:34ch;margin:0 0 32px}
+.hero{padding:88px 0 80px;background:radial-gradient(60% 90% at 0% 0%,rgba(83,107,90,.38),transparent 70%),radial-gradient(50% 70% at 100% 100%,rgba(83,107,90,.18),transparent 70%),var(--paper)}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:center}
+@media (max-width:900px){.hero .wrap{grid-template-columns:1fr;gap:44px}.hero{padding:48px 0 56px}}
+.hero h1{font-size:clamp(48px,7.4vw,92px);line-height:.98;letter-spacing:-.025em;margin:0 0 28px;font-weight:700}
+.hero p.lead{font-size:21px;color:var(--ink-2);max-width:36ch;margin:0 0 36px}
 .hero .actions{display:flex;gap:12px;flex-wrap:wrap}
+.hero .btn.ghost{color:var(--ink);border-color:var(--ink-2)}
+.hero .btn.ghost:hover{background:var(--surface)}
+.hero .fine{margin:22px 0 0;font-size:16px;color:var(--ink-2)}
+.hero .fine a{color:var(--ink-2)}
 
-.promise{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-l);padding:28px;position:relative}
-.promise .tag{display:inline-block;font-size:16px;font-weight:700;color:var(--red);background:var(--red-soft);padding:4px 12px;border-radius:999px;margin-bottom:16px}
+.promise{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-l);padding:28px;position:relative;box-shadow:0 40px 80px -40px rgba(0,0,0,.7)}
+.promise .tag{display:inline-block;font-size:14px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--red);background:var(--red-soft);padding:5px 12px;border-radius:999px;margin-bottom:16px}
 .promise h3{margin:0 0 4px;font-size:22px}
 .promise .when{color:var(--ink-2);font-size:16px;margin:0 0 24px}
 .counter{display:flex;align-items:baseline;gap:12px;margin-bottom:8px}
@@ -95,47 +102,66 @@ button,input,select,textarea{font:inherit;color:inherit}
 .promise li::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:var(--red);margin-top:8px}
 .promise .foot{font-size:16px;color:var(--ink-2);margin:0;border-top:1px solid var(--line);padding-top:16px}
 
-section.block{padding:72px 0;border-top:1px solid var(--line)}
-section.block h2{font-size:clamp(32px,4.4vw,48px);line-height:1.08;letter-spacing:-.015em;margin:0 0 12px}
-section.block p.intro{color:var(--ink-2);font-size:20px;max-width:56ch;margin:0 0 40px}
+section.block{padding:88px 0;background:var(--surface)}
+section.block:nth-of-type(even){background:var(--paper)}
+section.block h2{font-size:clamp(32px,4.2vw,46px);line-height:1.05;letter-spacing:-.02em;margin:0;font-weight:700}
+section.block p.intro{color:var(--ink-2);font-size:20px;max-width:56ch;margin:0 0 36px}
+/* Títol a l'esquerra, contingut a la dreta, amb una regla negra a sobre de cada columna */
+.split{display:grid;grid-template-columns:260px 1fr;column-gap:48px;align-items:start}
+.split>h2{grid-column:1;grid-row:1/span 20;border-top:2px solid var(--ink);padding-top:22px}
+.split>*:not(h2){grid-column:2}
+.split>h2+*{border-top:2px solid var(--ink);padding-top:26px}
+.split>p.intro{max-width:none}
+@media (max-width:860px){
+  .split{display:block}
+  .split>h2{border-top:2px solid var(--ink);padding-top:18px;margin-bottom:20px}
+  .split>h2+*{border-top:0;padding-top:0}
+}
+.wrap.head{display:block}
+.wrap.head>h2{border-top:2px solid var(--ink);padding-top:22px;margin-bottom:12px}
 
-.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:0;counter-reset:s}
-@media (max-width:860px){.steps{grid-template-columns:1fr}}
-.steps li{padding:0 28px 0 0;position:relative}
-@media (max-width:860px){.steps li{padding:0 0 28px 0}}
-.steps li::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:20px;margin-bottom:16px}
-.steps li::after{content:"";position:absolute;top:22px;left:56px;right:12px;height:2px;background:var(--line)}
-.steps li:last-child::after{display:none}
-@media (max-width:860px){.steps li::after{display:none}}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 40px;counter-reset:s}
+@media (max-width:640px){.steps{grid-template-columns:1fr}}
+.steps li{padding:20px 0 26px;border-top:1px solid var(--line)}
+.steps li:nth-child(-n+2){border-top:0;padding-top:0}
+@media (max-width:640px){.steps li:nth-child(2){border-top:1px solid var(--line);padding-top:20px}}
+.steps li::before{counter-increment:s;content:"0" counter(s);display:block;font-size:14px;font-weight:700;letter-spacing:.14em;color:var(--accent);margin-bottom:8px}
 .steps h3{margin:0 0 6px;font-size:22px}
 .steps p{margin:0;color:var(--ink-2)}
-.steps-note{margin:32px 0 0;padding:18px 20px;border:1px solid var(--line);border-radius:var(--radius-m);background:var(--surface);font-size:18px;max-width:70ch}
+.steps-note{margin:20px 0 0;padding:18px 20px;border:1px solid var(--line);border-radius:var(--radius-m);background:var(--paper);font-size:18px}
 .steps-note b{color:var(--ink)}
 
-.features{display:grid;grid-template-columns:1fr 1fr;gap:0 56px;margin:0}
-@media (max-width:760px){.features{grid-template-columns:1fr}}
-.features div{padding:22px 0;border-bottom:1px solid var(--line)}
+.features{display:grid;grid-template-columns:1fr 1fr;gap:0 40px;margin:0}
+@media (max-width:640px){.features{grid-template-columns:1fr}}
+.features div{padding:20px 0;border-bottom:1px solid var(--line)}
+.features div:nth-child(-n+2){padding-top:0}
 .features dt{font-weight:700;font-size:20px;margin-bottom:4px}
 .features dd{margin:0;color:var(--ink-2)}
 
-.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
-@media (max-width:900px){.plans{grid-template-columns:1fr}}
+/* Preus: una fila per pla, com a dacappo */
+.plans{display:grid;gap:16px;margin-top:28px}
+.plan{display:grid;grid-template-columns:minmax(210px,1fr) 1.5fr auto;grid-template-areas:"best ul btn" "h3 ul btn" "price ul btn" "who ul btn";column-gap:40px;align-content:start;grid-template-rows:auto auto auto 1fr;border:1px solid var(--line);border-radius:var(--radius-m);padding:28px;background:var(--surface)}
+.plan .best{grid-area:best;justify-self:start;align-self:start;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-ink);background:var(--accent);padding:4px 12px;border-radius:999px;margin-bottom:12px}
+.plan h3{grid-area:h3;margin:0;font-size:22px;line-height:1.2}
+.plan .price{grid-area:price;font-size:48px;font-weight:700;letter-spacing:-.02em;margin:10px 0 4px;line-height:1.1}
+.plan .price small{font-size:17px;font-weight:400;color:var(--ink-2)}
+.plan .who{grid-area:who;color:var(--ink-2);margin:0;font-size:16px}
+.plan ul{grid-area:ul;list-style:none;margin:0;padding:0;align-self:center}
+.plan li{position:relative;padding-left:28px;margin-bottom:10px}
+.plan li::before{content:"✓";position:absolute;left:0;color:var(--accent);font-weight:700}
+.plan .btn{grid-area:btn;align-self:start;padding:0 22px;white-space:nowrap}
 .plan.support{background:var(--mist);border-style:dashed}
-.plan .best{align-self:flex-start;font-size:16px;font-weight:700;color:var(--accent-ink);background:var(--accent);padding:4px 12px;border-radius:999px;margin-bottom:12px}
+.plan.main{border:2px solid var(--ink)}
+@media (max-width:900px){
+  .plan{grid-template-columns:1fr;grid-template-areas:"best" "h3" "price" "who" "ul" "btn";padding:24px}
+  .plan ul{margin:18px 0 22px}
+  .plan .btn{align-self:stretch}
+}
 .plans-note{margin:24px 0 0;color:var(--ink-2);font-size:17px;max-width:70ch}
 .plans-note b{color:var(--ink)}
-.plan{border:1px solid var(--line);border-radius:var(--radius-m);padding:28px;background:var(--surface);display:flex;flex-direction:column}
-.plan.main{border:2px solid var(--accent)}
-.plan h3{margin:0;font-size:20px}
-.plan .price{font-size:44px;font-weight:700;letter-spacing:-.02em;margin:12px 0 4px}
-.plan .price small{font-size:17px;font-weight:400;color:var(--ink-2)}
-.plan .who{color:var(--ink-2);margin:0 0 18px;font-size:16px}
-.plan ul{margin:0 0 24px;padding-left:20px;flex:1}
-.plan li{margin-bottom:8px}
-.plan .extra{margin:-2px 0 6px;font-weight:700;font-size:16px;color:var(--accent)}
-.plan .btn{padding:0 16px;white-space:nowrap}
 
 .faq details{border-bottom:1px solid var(--line);padding:18px 0}
+.faq details:first-of-type{padding-top:0}
 .faq summary{cursor:pointer;font-weight:700;font-size:20px;list-style:none;display:flex;justify-content:space-between;gap:16px}
 .faq summary::-webkit-details-marker{display:none}
 .faq summary::after{content:"+";font-size:28px;line-height:1;color:var(--accent)}
@@ -144,6 +170,8 @@ section.block p.intro{color:var(--ink-2);font-size:20px;max-width:56ch;margin:0 
 
 .join{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
 @media (max-width:860px){.join{grid-template-columns:1fr;gap:28px}}
+.join h2{border-top:2px solid var(--ink);padding-top:22px;margin-bottom:16px!important}
+.join .intro{margin-bottom:0!important}
 .field{display:flex;flex-direction:column;gap:6px;margin-bottom:16px}
 .field label{font-weight:700;font-size:16px}
 .field input,.field select,.field textarea{min-height:52px;padding:12px 14px;border-radius:var(--radius-s);border:1.5px solid var(--line);background:var(--surface)}
@@ -154,18 +182,25 @@ section.block p.intro{color:var(--ink-2);font-size:20px;max-width:56ch;margin:0 
 .survey .note-s{font-size:16px;color:var(--ink-2);text-align:center}
 .ok{display:none;background:var(--green-soft);color:var(--green);padding:16px;border-radius:var(--radius-s);font-weight:700}
 
-footer.site{padding:40px 0 56px;border-top:1px solid var(--line);color:var(--ink-2);font-size:16px}
-footer.site .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer.site{padding:48px 0 56px;border-top:1px solid var(--line);color:var(--ink-2);font-size:16px}
+footer.site .wrap{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px}
+@media (max-width:760px){footer.site .wrap{grid-template-columns:1fr}}
+footer.site h3{margin:0 0 12px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
+footer.site ul{list-style:none;margin:0;padding:0}
+footer.site li{margin-bottom:6px}
+footer.site a{color:var(--ink-2);display:inline-block;padding:4px 0}
+footer.site a:hover{color:var(--ink)}
+footer.site a.brand{margin-bottom:12px;color:var(--ink)}
 </style>
 </head>
 <body>
 
 <!-- ================= WEB ================= -->
 <div id="web">
-  <header class="topbar">
+  <header class="topbar on-dark">
     <div class="wrap">
       <a class="brand" href="#web" aria-label="Tracte Digne, inici">
-        <picture class="mark"><source srcset="logo/marca-fosc.png" media="(prefers-color-scheme: dark)"><img src="logo/marca.png" alt="" width="38" height="37"></picture>
+        <picture class="mark"><source srcset="logo/marca-fosc.png"><img src="logo/marca.png" alt="" width="38" height="37"></picture>
         Tracte Digne
       </a>
       <nav class="topnav" aria-label="Seccions">
@@ -181,15 +216,16 @@ footer.site .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:
   </header>
 
   <main>
-    <section class="hero">
+    <section class="hero on-dark">
       <div class="wrap">
         <div>
-          <h1>Defensem el resident:</h1>
+          <h1>Defensem el resident<span class="dot">:</span></h1>
           <p class="lead">Tracte Digne guarda cada incidència, cada resposta i cada promesa de la residència. Perquè el teu familiar estigui ben atès, i perquè, quan calgui reclamar, tinguis les proves.</p>
           <div class="actions">
             <a class="btn" href="#app">Prova l’app</a>
             <a class="btn ghost" href="https://forms.gle/sc48ZjiA1UgB9bw67" target="_blank" rel="noopener">Vull ser-hi</a>
           </div>
+          <p class="fine">Consultar les residències és gratuït. <a href="#preus">Soci des de 15&nbsp;€ al mes.</a></p>
         </div>
         <article class="promise" aria-label="Exemple de promeses pendents">
           <span class="tag">Promeses pendents</span>
@@ -208,7 +244,7 @@ footer.site .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:
     </section>
 
     <section class="block" id="com-funciona">
-      <div class="wrap">
+      <div class="wrap split">
         <h2>Com funciona:</h2>
         <p class="intro">L’app et guia pas a pas i vigila que la residència compleixi. Tu no has de recordar res.</p>
         <ol class="steps">
@@ -222,7 +258,7 @@ footer.site .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:
     </section>
 
     <section class="block">
-      <div class="wrap">
+      <div class="wrap split">
         <h2>Tot el que passa, documentat:</h2>
         <p class="intro">Les reunions s’obliden i les promeses es repeteixen. Les proves, no.</p>
         <dl class="features">
@@ -233,11 +269,12 @@ footer.site .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:
           <div><dt>Nota de la residència</dt><dd>Una nota de 0 a 10 feta amb incidències verificades, no amb opinions soltes.</dd></div>
           <div><dt>Advocats quan cal</dt><dd>Advocats especialitzats en dret social i sanitari. Quan el mateix problema afecta diverses famílies, portem el cas junts.</dd></div>
         </dl>
+        <p><a class="more" href="#app">Prova-ho a l’app</a></p>
       </div>
     </section>
 
     <section class="block" id="preus">
-      <div class="wrap">
+      <div class="wrap head">
         <h2>Preus:</h2>
         <p class="intro">Menys de l’1&nbsp;% del que costa un mes de residència. Som una associació de famílies i vetllem només per l’interès de les famílies.</p>
         <div class="plans">
@@ -269,7 +306,7 @@ footer.site .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:
     </section>
 
     <section class="block faq" id="preguntes">
-      <div class="wrap">
+      <div class="wrap split">
         <h2>Preguntes:</h2>
         <p class="intro">El que més ens pregunten les famílies.</p>
         <details><summary>La residència sabrà que faig servir l’app?</summary><p>Només quan tu decideixis comunicar-li una incidència. Llavors rep un avís formal amb la data, com si fos un escrit registrat.</p></details>
@@ -282,7 +319,7 @@ footer.site .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:
       </div>
     </section>
 
-    <section class="block" id="apunta-t">
+    <section class="block on-dark" id="apunta-t">
       <div class="wrap join">
         <div>
           <h2>El teu familiar, ben atès:</h2>
@@ -297,10 +334,14 @@ footer.site .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:
     </section>
   </main>
 
-  <footer class="site">
+  <footer class="site on-dark">
     <div class="wrap">
-      <span>Tracte Digne. Prototip de demostració amb dades d’exemple.</span>
-      <a href="#app">Obrir l’app</a>
+      <div>
+        <a class="brand" href="#web" aria-label="Tracte Digne, inici"><picture class="mark"><source srcset="logo/marca-fosc.png"><img src="logo/marca.png" alt="" width="38" height="37"></picture>Tracte Digne</a>
+        <p>Prototip de demostració amb dades d’exemple.</p>
+      </div>
+      <nav aria-label="Pàgines"><h3>Pàgines:</h3><ul><li><a href="residencies.html">Residències</a></li><li><a href="#com-funciona">Com funciona</a></li><li><a href="#preus">Preus</a></li><li><a href="#preguntes">Preguntes</a></li></ul></nav>
+      <nav aria-label="Aplicació"><h3>L’app:</h3><ul><li><a href="#app">Obrir l’app</a></li><li><a href="https://forms.gle/sc48ZjiA1UgB9bw67" target="_blank" rel="noopener">Respon l’enquesta</a></li></ul></nav>
     </div>
   </footer>
 </div>
@@ -444,7 +485,7 @@ footer.site .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:
 <div id="app" hidden>
   <div class="stage">
     <aside class="stage-note">
-      <a class="brand" href="#web"><picture class="mark"><source srcset="logo/marca-fosc.png" media="(prefers-color-scheme: dark)"><img src="logo/marca.png" alt="" width="38" height="37"></picture>Tracte Digne</a>
+      <a class="brand" href="#web"><picture class="mark"><source srcset="logo/marca-fosc.png"><img src="logo/marca.png" alt="" width="38" height="37"></picture>Tracte Digne</a>
       <h2>L’app, tal com la veurà una família:</h2>
       <p>Prova de registrar una incidència, obre’n una per veure’n l’historial o mira la nota de la residència. Les dades són d’exemple i es guarden només en aquest navegador.</p>
       <div class="row">
