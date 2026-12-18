@@ -4,7 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Residències de Catalunya: Tracte Digne</title>
-<meta name="theme-color" content="#1F4FD8">
+<meta name="theme-color" content="#FAFAF8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B0D0C" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="logo/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="logo/icona-32.png">
+<link rel="apple-touch-icon" href="logo/icona-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tracte Digne">
+<meta property="og:title" content="Residències de Catalunya: Tracte Digne">
+<meta property="og:description" content="Totes les residències per a gent gran de Catalunya, amb la nota i les ressenyes de les famílies.">
+<meta property="og:image" content="https://tractedigne.github.io/prototip/logo/social.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
@@ -12,20 +22,22 @@
 <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
 <style>
 :root{
-  --ink:#14213D; --ink-2:#4A5672; --paper:#FBFBFA; --surface:#FFFFFF; --mist:#E9EFFC; --line:#D9DFEA;
-  --blue:#1F4FD8; --blue-ink:#FFFFFF; --blue-deep:#163A9E;
+  --ink:#121614; --ink-2:#4B534E; --paper:#FAFAF8; --surface:#FFFFFF; --mist:#E7EEE9; --line:#DDE2DE;
+  --accent:#536B5A; --accent-ink:#FFFFFF; --accent-deep:#3D4E42;
+  --btn:#121614; --btn-ink:#FFFFFF; --btn-hover:#2B322E;
   --red:#C8322B; --red-soft:#FBE9E7; --green:#1E8A4C; --green-soft:#E3F4EA; --amber:#9A6412; --amber-soft:#FCF1DC;
-  --star:#1F4FD8;
+  --star:#536B5A;
   --radius-s:6px; --radius-m:12px; --radius-l:22px;
   --font:"Atkinson Hyperlegible", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
   color-scheme:light;
 }
 @media (prefers-color-scheme: dark){
   :root{
-    --ink:#EEF2FA; --ink-2:#A9B4CC; --paper:#0E1525; --surface:#162038; --mist:#1C2B4D; --line:#2A3758;
-    --blue:#6E95FF; --blue-ink:#0E1525; --blue-deep:#9CB6FF;
+    --ink:#EDF2EE; --ink-2:#A5B0A8; --paper:#0B0D0C; --surface:#141917; --mist:#1A231E; --line:#26302A;
+    --accent:#8DB59A; --accent-ink:#0B0D0C; --accent-deep:#A9CBB5;
+    --btn:#8DB59A; --btn-ink:#0B0D0C; --btn-hover:#A9CBB5;
     --red:#FF8A80; --red-soft:#3A1C1F; --green:#6FD39A; --green-soft:#15342A; --amber:#F2C066; --amber-soft:#3A2E14;
-    --star:#6E95FF;
+    --star:#8DB59A;
     color-scheme:dark;
   }
   .leaflet-tile-pane{filter:brightness(.72) contrast(1.1) saturate(.7)}
@@ -33,15 +45,15 @@
 *{box-sizing:border-box}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);font-size:18px;line-height:1.55;-webkit-font-smoothing:antialiased}
-a{color:var(--blue)}
-:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:4px}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
 button,input,select,textarea{font:inherit;color:inherit}
 [hidden]{display:none!important}
 .wrap{max-width:1240px;margin:0 auto;padding:0 24px}
 @media (max-width:600px){.wrap{padding:0 16px}}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 24px;border-radius:999px;border:2px solid var(--blue);background:var(--blue);color:var(--blue-ink);font-weight:700;font-size:17px;text-decoration:none;cursor:pointer}
-.btn:hover{background:var(--blue-deep);border-color:var(--blue-deep)}
-.btn.ghost{background:transparent;color:var(--blue)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 24px;border-radius:999px;border:2px solid var(--btn);background:var(--btn);color:var(--btn-ink);font-weight:700;font-size:17px;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--btn-hover);border-color:var(--btn-hover)}
+.btn.ghost{background:transparent;color:var(--accent);border-color:var(--accent)}
 .btn.ghost:hover{background:var(--mist)}
 .btn.small{min-height:44px;padding:0 18px;font-size:16px}
 .btn.block{width:100%}
@@ -49,8 +61,8 @@ button,input,select,textarea{font:inherit;color:inherit}
 .topbar{position:sticky;top:0;z-index:1000;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .topbar .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:12px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;color:var(--ink);text-decoration:none}
-.mark{width:30px;height:30px;border-radius:9px;background:var(--blue);display:grid;place-items:center;flex:none}
-.mark svg{width:18px;height:18px}
+.mark{display:block;width:38px;flex:none}
+.mark img{display:block;width:100%;height:auto}
 .topnav{display:flex;align-items:center;gap:22px}
 .topnav a.link{color:var(--ink-2);text-decoration:none;font-size:16px}
 .topnav a.link:hover,.topnav a.link[aria-current="page"]{color:var(--ink)}
@@ -80,7 +92,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .field label,.field .lbl{font-weight:700;font-size:16px}
 .field input,.field select,.field textarea{min-height:52px;padding:12px 14px;border-radius:var(--radius-s);border:1.5px solid var(--line);background:var(--surface);width:100%}
 .field textarea{min-height:130px;resize:vertical}
-.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--blue);outline:none;box-shadow:0 0 0 3px var(--mist)}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 3px var(--mist)}
 .field .help{font-size:16px;color:var(--ink-2);margin:0}
 
 .views{display:none;gap:8px;margin-bottom:12px}
@@ -111,15 +123,15 @@ button,input,select,textarea{font:inherit;color:inherit}
 
 .stars{display:inline-flex;gap:1px;color:var(--star);font-size:17px;letter-spacing:1px;line-height:1}
 .stars .off{color:var(--line)}
-.pill{display:inline-block;font-size:16px;font-weight:700;padding:3px 10px;border-radius:999px;white-space:nowrap;background:var(--mist);color:var(--blue)}
+.pill{display:inline-block;font-size:16px;font-weight:700;padding:3px 10px;border-radius:999px;white-space:nowrap;background:var(--mist);color:var(--accent)}
 .pill.amber{background:var(--amber-soft);color:var(--amber)}
 .pill.green{background:var(--green-soft);color:var(--green)}
 
-.pin{width:16px;height:16px;border-radius:50%;background:var(--blue);border:2.5px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.35)}
-.pin.rated{background:var(--green)}
+.pin{width:16px;height:16px;border-radius:50%;background:var(--ink-2);border:2.5px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.35)}
+.pin.rated{background:var(--accent)}
 .pin.sel{width:22px;height:22px;background:var(--red)}
-.marker-cluster{background:color-mix(in srgb,var(--blue) 25%,transparent);border-radius:50%}
-.marker-cluster div{background:var(--blue);color:#fff;border-radius:50%;width:30px;height:30px;margin:5px;display:grid;place-items:center;font:700 14px var(--font)}
+.marker-cluster{background:color-mix(in srgb,var(--accent) 25%,transparent);border-radius:50%}
+.marker-cluster div{background:var(--accent);color:#fff;border-radius:50%;width:30px;height:30px;margin:5px;display:grid;place-items:center;font:700 14px var(--font)}
 .leaflet-container{font-family:var(--font)}
 .leaflet-popup-content{font-size:16px;margin:12px 14px}
 .leaflet-popup-content b{display:block;font-size:17px}
@@ -140,7 +152,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .facts dt{color:var(--ink-2)}
 .facts dd{margin:0;font-weight:700}
 .summary{display:flex;gap:20px;align-items:center;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-m);padding:18px;margin-top:20px}
-.summary .big{font-size:56px;line-height:1;font-weight:700;letter-spacing:-.03em;color:var(--blue)}
+.summary .big{font-size:56px;line-height:1;font-weight:700;letter-spacing:-.03em;color:var(--accent)}
 .summary .big small{font-size:18px;color:var(--ink-2);font-weight:400;letter-spacing:0}
 .summary p{margin:0;color:var(--ink-2);font-size:16px}
 .empty{background:var(--surface);border:1.5px dashed var(--line);border-radius:var(--radius-m);padding:20px;margin-top:20px}
@@ -149,7 +161,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .aspect div{display:flex;justify-content:space-between;font-size:16px;margin-bottom:4px;gap:12px}
 .aspect div span{color:var(--ink-2);white-space:nowrap}
 .aspect i{display:block;height:8px;border-radius:999px;background:var(--mist);overflow:hidden}
-.aspect i em{display:block;height:100%;background:var(--blue);border-radius:999px}
+.aspect i em{display:block;height:100%;background:var(--accent);border-radius:999px}
 .reviews{list-style:none;margin:0;padding:0}
 .review{border-top:1px solid var(--line);padding:18px 0}
 .review .who{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:16px}
@@ -158,8 +170,8 @@ button,input,select,textarea{font:inherit;color:inherit}
 .review p{margin:10px 0 0}
 .review .rec{font-size:16px;font-weight:700;margin-top:8px}
 .review .rec.yes{color:var(--green)}.review .rec.no{color:var(--red)}
-.reply{margin:12px 0 0 0;padding:12px 14px;border-left:3px solid var(--blue);background:var(--surface);border-radius:0 var(--radius-s) var(--radius-s) 0;font-size:16px}
-.reply b{display:block;font-size:16px;color:var(--blue)}
+.reply{margin:12px 0 0 0;padding:12px 14px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 var(--radius-s) var(--radius-s) 0;font-size:16px}
+.reply b{display:block;font-size:16px;color:var(--accent)}
 .note{font-size:16px;color:var(--ink-2)}
 .sheet .notice{margin-right:52px}
 .sheet h2:focus{outline:none}
@@ -172,14 +184,14 @@ button,input,select,textarea{font:inherit;color:inherit}
 .rate .opts{display:flex;gap:6px;flex-wrap:wrap}
 .rate input{position:absolute;opacity:0;width:1px;height:1px}
 .rate label{min-width:48px;min-height:48px;display:grid;place-items:center;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);cursor:pointer;font-weight:700;font-size:18px}
-.rate input:checked+label{background:var(--blue);border-color:var(--blue);color:var(--blue-ink)}
-.rate input:focus-visible+label{outline:3px solid var(--blue);outline-offset:2px}
+.rate input:checked+label{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.rate input:focus-visible+label{outline:3px solid var(--accent);outline-offset:2px}
 .rate .scale{display:flex;justify-content:space-between;font-size:16px;color:var(--ink-2);max-width:270px;margin-top:4px}
 .seg{display:flex;gap:8px;flex-wrap:wrap}
 .seg button{min-height:48px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);cursor:pointer;font-size:16px}
-.seg button[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:var(--blue-ink);font-weight:700}
+.seg button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
 .check{display:flex;gap:10px;align-items:flex-start;font-size:16px;margin:10px 0}
-.check input{width:22px;height:22px;margin-top:2px;accent-color:var(--blue);flex:none}
+.check input{width:22px;height:22px;margin-top:2px;accent-color:var(--accent);flex:none}
 .err{color:var(--red);font-size:16px;font-weight:700;margin:6px 0 0;min-height:1em}
 .stack{display:grid;gap:10px;margin-top:20px}
 
@@ -194,7 +206,7 @@ footer.site p{margin:0 0 8px;max-width:90ch}
 <header class="topbar">
   <div class="wrap">
     <a class="brand" href="index.html" aria-label="Tracte Digne, inici">
-      <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3.2 8.3-7 10-3.8-1.7-7-5-7-10V6l7-3z"/><path d="M8.5 12.2l2.4 2.3 4.6-4.8"/></svg></span>
+      <picture class="mark"><source srcset="logo/marca-fosc.png" media="(prefers-color-scheme: dark)"><img src="logo/marca.png" alt="" width="38" height="37"></picture>
       Tracte Digne
     </a>
     <nav class="topnav" aria-label="Seccions">
