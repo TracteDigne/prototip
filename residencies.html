@@ -280,10 +280,11 @@ const fmtDate = d => new Date(d).toLocaleDateString("ca-ES",{month:"long",year:"
 const ASPECTS = [
   ["tracte","Tracte i respecte","Amabilitat, paciència i dignitat amb el resident"],
   ["salut","Atenció sanitària","Medicació ben donada, infermeria, metge, fisioteràpia"],
-  ["personal","Personal suficient","Prou gent a tots els torns, i poca rotació"],
+  ["personal","Personal suficient","Prou gent a tots els torns, auxiliars i especialistes, poca rotació i vacances i baixes cobertes"],
   ["menjar","Alimentació","Qualitat del menjar i dietes especials ben ateses"],
   ["higiene","Higiene i neteja","Neteja del resident, de l’habitació i de la roba"],
-  ["instal","Instal·lacions","Temperatura, manteniment, accessibilitat, espais comuns"],
+  ["habitacio","Habitació adequada i còmoda","Espai, llum, llit i intimitat. Que sigui còmoda i adequada per a la persona"],
+  ["instal","Instal·lacions accessibles","Accessibles si hi ha problemes de mobilitat o de vista, ben mantingudes, amb temperatura adequada i espais comuns"],
   ["activitats","Activitats","Vida social, sortides i teràpies, també a l’estiu"],
   ["comunicacio","Comunicació amb les famílies","Si responen, si avisen i si compleixen el que prometen"]
 ];
@@ -299,14 +300,16 @@ RES.forEach(r => { r.key = (r.nom + " " + r.muni + " " + r.com).normalize("NFD")
 
 const R = (o) => Object.fromEntries(ASPECTS.map(([k],i) => [k, o[i]]));
 const SAMPLE = [
-  {id:"x1", res:"EXEMPLE", name:"Montse", rel:"familiar", when:"2026-10-02", rec:true, r:R([5,4,3,4,4,3,4,4]), text:"La meva mare hi viu des de fa dos anys. Les auxiliars de la tarda són un encant. Al torn de nit hi falta gent, i es nota quan truca el timbre.", reply:{when:"2026-10-06", text:"Gràcies pel comentari. Des de novembre hem reforçat el torn de nit amb una persona més a cada planta."}},
-  {id:"x2", res:"EXEMPLE", name:"Jordi", rel:"familiar", when:"2026-09-28", rec:false, r:R([3,2,2,3,3,2,3,2]), text:"Hi ha hagut errors amb la medicació del meu pare. Ho vam dir a la reunió de famílies i ens van dir que canviarien el sistema. Encara esperem."},
-  {id:"x3", res:"EXEMPLE", name:"Teresa", rel:"resident", when:"2026-09-15", rec:true, r:R([4,4,3,2,4,3,5,3]), text:"M’agraden molt els tallers de la terapeuta. El menjar és sempre igual i sovint arriba fred."},
-  {id:"x4", res:"EXEMPLE", name:"Anna", rel:"familiar", when:"2026-08-20", rec:false, r:R([4,3,2,3,3,1,2,2]), text:"Aquest estiu vam tenir 30 graus a l’habitació durant setmanes. A l’agost no hi havia fisioterapeuta."},
-  {id:"x5", res:"EXEMPLE", name:"Pere", rel:"familiar", when:"2026-07-11", rec:true, r:R([4,4,3,4,3,3,3,3]), text:"En general bé. Ens agradaria que ens avisessin abans quan hi ha canvis en el tractament."},
-  {id:"x6", res:"EXEMPLE", name:"Rosa", rel:"familiar", when:"2026-06-03", rec:true, r:R([5,4,3,4,2,3,4,3]), text:"Molt bon tracte. Però es perd molta roba a la bugaderia i en tornen peces d’altres persones."}
+  {id:"x1", res:"EXEMPLE", name:"Montse", rel:"familiar", when:"2026-10-02", rec:true, r:R([5,4,3,4,4,4,3,4,4]), text:"La meva mare hi viu des de fa dos anys. Les auxiliars de la tarda són un encant. Al torn de nit hi falta gent, i es nota quan truca el timbre.", reply:{when:"2026-10-06", text:"Gràcies pel comentari. Des de novembre hem reforçat el torn de nit amb una persona més a cada planta."}},
+  {id:"x2", res:"EXEMPLE", name:"Jordi", rel:"familiar", when:"2026-09-28", rec:false, r:R([3,2,2,3,3,2,2,3,2]), text:"Hi ha hagut errors amb la medicació del meu pare. Ho vam dir a la reunió de famílies i ens van dir que canviarien el sistema. Encara esperem."},
+  {id:"x3", res:"EXEMPLE", name:"Teresa", rel:"resident", when:"2026-09-15", rec:true, r:R([4,4,3,2,4,3,3,5,3]), text:"M’agraden molt els tallers de la terapeuta. El menjar és sempre igual i sovint arriba fred."},
+  {id:"x4", res:"EXEMPLE", name:"Anna", rel:"familiar", when:"2026-08-20", rec:false, r:R([4,3,2,3,3,2,1,2,2]), text:"Aquest estiu vam tenir 30 graus a l’habitació durant setmanes. A l’agost no hi havia fisioterapeuta."},
+  {id:"x5", res:"EXEMPLE", name:"Pere", rel:"familiar", when:"2026-07-11", rec:true, r:R([4,4,3,4,3,3,3,3,3]), text:"En general bé. Ens agradaria que ens avisessin abans quan hi ha canvis en el tractament."},
+  {id:"x6", res:"EXEMPLE", name:"Rosa", rel:"familiar", when:"2026-06-03", rec:true, r:R([5,4,3,4,2,3,3,4,3]), text:"Molt bon tracte. Però es perd molta roba a la bugaderia i en tornen peces d’altres persones."}
 ];
 let mine = load(KEY_R, []);
+// Les ressenyes de prova guardades abans no tenen la nota de l’habitació: s’hi posa la mateixa que les instal·lacions.
+mine.forEach(x => { if(x.r && x.r.habitacio == null) x.r.habitacio = x.r.instal; });
 let user = load(KEY_U, null);
 const reviewsOf = id => SAMPLE.concat(mine).filter(x => x.res === id).sort((a,b) => b.when.localeCompare(a.when));
 function stats(id){
