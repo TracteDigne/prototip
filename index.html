@@ -138,27 +138,14 @@ section.block p.intro{color:var(--ink-2);font-size:20px;max-width:56ch;margin:0 
 .features dt{font-weight:700;font-size:20px;margin-bottom:4px}
 .features dd{margin:0;color:var(--ink-2)}
 
-/* Preus: una fila per pla, com a dacappo */
-.plans{display:grid;gap:16px;margin-top:28px}
-.plan{display:grid;grid-template-columns:minmax(210px,1fr) 1.5fr auto;grid-template-areas:"best ul btn" "h3 ul btn" "price ul btn" "who ul btn";column-gap:40px;align-content:start;grid-template-rows:auto auto auto 1fr;border:1px solid var(--line);border-radius:var(--radius-m);padding:28px;background:var(--surface)}
-.plan .best{grid-area:best;justify-self:start;align-self:start;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-ink);background:var(--accent);padding:4px 12px;border-radius:999px;margin-bottom:12px}
-.plan h3{grid-area:h3;margin:0;font-size:22px;line-height:1.2}
-.plan .price{grid-area:price;font-size:48px;font-weight:700;letter-spacing:-.02em;margin:10px 0 4px;line-height:1.1}
-.plan .price small{font-size:17px;font-weight:400;color:var(--ink-2)}
-.plan .who{grid-area:who;color:var(--ink-2);margin:0;font-size:16px}
-.plan ul{grid-area:ul;list-style:none;margin:0;padding:0;align-self:center}
-.plan li{position:relative;padding-left:28px;margin-bottom:10px}
-.plan li::before{content:"✓";position:absolute;left:0;color:var(--accent);font-weight:700}
-.plan .btn{grid-area:btn;align-self:start;padding:0 22px;white-space:nowrap}
-.plan.support{background:var(--mist);border-style:dashed}
-.plan.main{border:2px solid var(--ink)}
-@media (max-width:900px){
-  .plan{grid-template-columns:1fr;grid-template-areas:"best" "h3" "price" "who" "ul" "btn";padding:24px}
-  .plan ul{margin:18px 0 22px}
-  .plan .btn{align-self:stretch}
-}
-.plans-note{margin:24px 0 0;color:var(--ink-2);font-size:17px;max-width:70ch}
-.plans-note b{color:var(--ink)}
+/* Un projecte que comença */
+.lead-s{color:var(--ink-2);font-size:20px;max-width:62ch;margin:0 0 8px}
+.help-title{font-size:24px;margin:36px 0 16px}
+.help{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.help-card{display:flex;flex-direction:column;gap:12px;border:1px solid var(--line);border-radius:var(--radius-m);padding:28px;background:var(--surface)}
+.help-card h4{margin:0;font-size:22px;line-height:1.2}
+.help-card p{margin:0;color:var(--ink-2);flex:1}
+.help-card .btn{align-self:flex-start}
 
 .faq details{border-bottom:1px solid var(--line);padding:18px 0}
 .faq details:first-of-type{padding-top:0}
@@ -207,7 +194,7 @@ footer.site a.brand{margin-bottom:12px;color:var(--ink)}
         <span class="links">
 <a class="link" href="residencies.html">Residències</a>
         <a class="link" href="#com-funciona">Com funciona</a>
-        <a class="link" href="#preus">Preus</a>
+        <a class="link" href="#projecte">El projecte</a>
         <a class="link" href="#preguntes">Preguntes</a>
         </span>
         <a class="btn small" href="#app">Prova l’app</a>
@@ -225,7 +212,7 @@ footer.site a.brand{margin-bottom:12px;color:var(--ink)}
             <a class="btn" href="#app">Prova l’app</a>
             <a class="btn ghost" href="https://forms.gle/sc48ZjiA1UgB9bw67" target="_blank" rel="noopener">Vull ser-hi</a>
           </div>
-          <p class="fine">Consultar les residències és gratuït. <a href="#preus">Soci des de 15&nbsp;€ al mes.</a></p>
+          <p class="fine">Ara mateix és gratuït. <a href="#projecte">Un projecte que comença.</a></p>
         </div>
         <article class="promise" aria-label="Exemple de promeses pendents">
           <span class="tag">Promeses pendents</span>
@@ -273,35 +260,29 @@ footer.site a.brand{margin-bottom:12px;color:var(--ink)}
       </div>
     </section>
 
-    <section class="block" id="preus">
+    <section class="block" id="projecte">
       <div class="wrap head">
-        <h2>Preus:</h2>
-        <p class="intro">Menys de l’1&nbsp;% del que costa un mes de residència. Som una associació de famílies i vetllem només per l’interès de les famílies.</p>
-        <div class="plans">
-          <div class="plan">
-            <h3>Consulta</h3>
-            <div class="price">0&nbsp;€</div>
-            <p class="who">Per conèixer les residències</p>
-            <ul><li>Mapa de totes les residències de Catalunya</li><li>Nota de cada residència</li><li>Llegir i escriure ressenyes</li></ul>
-            <a class="btn ghost" href="residencies.html">Veure residències</a>
+        <h2>Un projecte que comença:</h2>
+        <p class="intro">Tracte Digne està començant. Ara mateix, tot és gratuït.</p>
+        <p class="lead-s">Volem crear una plataforma que t’acompanyi i t’assessori quan tens una persona gran en una residència. Per això, en algun moment, es cobrarà una petita subscripció. T’ho direm amb temps, i la teva opinió ens ajuda a decidir què ha de tenir.</p>
+        <h3 class="help-title">El millor que pots fer ara:</h3>
+        <div class="help">
+          <div class="help-card">
+            <h4>Prova-ho</h4>
+            <p>Entra a l’app d’exemple, mira com funciona i digue’ns què t’ha semblat clar i què no.</p>
+            <a class="btn ghost" href="#app">Prova l’app</a>
           </div>
-          <div class="plan support">
-            <h3>Encara no tens ningú en una residència?</h3>
-            <div class="price">5&nbsp;€<small> /mes</small></div>
-            <p class="who">Fes-te soci vitalici i dona suport a la defensa dels residents, tinguis l’edat que tinguis.</p>
-            <ul><li>Butlletí de l’associació</li><li>Si un dia ho necessites i portes 3 anys o més, la quota de soci et queda a la meitat</li></ul>
-            <a class="btn ghost" href="https://forms.gle/sc48ZjiA1UgB9bw67" target="_blank" rel="noopener">Vull donar suport</a>
+          <div class="help-card">
+            <h4>Valora-la i ajuda’ns a millorar-la</h4>
+            <p>La teva opinió sincera és el que més ens ajuda. Si t’ha agradat, dona-li cinc estrelles&nbsp;<span aria-hidden="true">★★★★★</span></p>
+            <a class="btn" href="https://forms.gle/sc48ZjiA1UgB9bw67" target="_blank" rel="noopener">Dona la teva valoració</a>
           </div>
-          <div class="plan main">
-            <span class="best">La recomanada</span>
-            <h3>Soci</h3>
-            <div class="price">15&nbsp;€<small> /mes</small></div>
-            <p class="who">Per a famílies amb un resident</p>
-            <ul><li>Incidències il·limitades</li><li>Historial i promeses amb avisos</li><li>Arxiu de proves protegit i dossier en PDF</li><li>Plantilles de reclamació</li><li>Grup de famílies de la residència</li><li>Advocats especialitzats a preu negociat. L’advocat es paga a part: ens el pagues a nosaltres, nosaltres ens n’encarreguem i no hi afegim res. Si hi ha més famílies afectades, portem el cas junts</li></ul>
-            <a class="btn" href="https://forms.gle/sc48ZjiA1UgB9bw67" target="_blank" rel="noopener">Vull ser-hi</a>
+          <div class="help-card">
+            <h4>Passa-la a altres famílies</h4>
+            <p>Si coneixes algú que té una persona gran en una residència, envia-li l’adreça. Com més famílies, més força.</p>
+            <a class="btn ghost" href="https://wa.me/?text=Mira%20Tracte%20Digne%3A%20una%20eina%20perqu%C3%A8%20les%20fam%C3%ADlies%20defensin%20els%20residents.%20https%3A%2F%2Ftractedigne.cat" target="_blank" rel="noopener">Envia-ho per WhatsApp</a>
           </div>
         </div>
-        <p class="plans-note"><b>Grups de famílies:</b> si més de 10 famílies d’una mateixa residència us feu socis junts, cada família paga 11&nbsp;€ al mes. <b>Socis vitalicis:</b> amb 3 anys o més, la quota de soci et queda a 7,50&nbsp;€ al mes.</p>
       </div>
     </section>
 
@@ -314,7 +295,6 @@ footer.site a.brand{margin-bottom:12px;color:var(--ink)}
         <details><summary>Qui fa el seguiment de la meva incidència?</summary><p>L’app. Compta el termini, t’avisa quan venç, apunta què respon la residència i la data en què promet resoldre-ho, i et recorda què toca fer després. Tu decideixes si està resolta i si cal passar al pas següent. I l’equip de Tracte Digne t’ajuda si la residència diu que no ha rebut el correu.</p></details>
         <details><summary>Hi surten noms de treballadors?</summary><p>No. La nota parla de la residència, mai de persones concretes. El que volem és que el servei millori, no assenyalar ningú.</p></details>
         <details><summary>Per què l’advocat es paga a part?</summary><p>Perquè som una associació que comença i encara no tenim prou força per pagar-los nosaltres. I perquè no volem fer negoci amb els advocats. Trobar un bon advocat pel teu compte costa molt: no saps qui coneix bé aquests casos, quant et cobrarà ni si et dedicarà el temps que cal. Nosaltres ja els hem triat i et diem el preu abans de començar. El que t’oferim nosaltres és la plataforma: l’assessorament, el seguiment del cas i les proves ben preparades. Com que reunim els casos de moltes famílies, aconseguim preus millors dels que tindries pel teu compte. Tu ens pagues el preu de l’advocat i nosaltres ens encarreguem de tot, sense afegir-hi res. La factura de l’advocat surt a nom teu, i veus exactament què ha costat. I sempre que es pugui, no portarem el cas d’una sola família: ajuntarem totes les famílies afectades per portar-lo junts. Així el cas té més força i cada família paga menys.</p></details>
-        <details><summary>Què és el soci vitalici?</summary><p>Una quota de 5&nbsp;€ al mes per a qualsevol persona, de qualsevol edat, que vulgui donar suport a la defensa dels residents. Si un dia tens un familiar en una residència i ja portes 3 anys o més com a soci vitalici, la quota de soci et queda a la meitat.</p></details>
         <details><summary>Les proves són meves?</summary><p>Sí. Pots descarregar-te el dossier complet quan vulguis, i esborrar el compte i les dades en qualsevol moment.</p></details>
       </div>
     </section>
@@ -340,7 +320,7 @@ footer.site a.brand{margin-bottom:12px;color:var(--ink)}
         <a class="brand" href="#web" aria-label="Tracte Digne, inici"><picture class="mark"><source srcset="logo/marca-fosc.png"><img src="logo/marca.png" alt="" width="38" height="37"></picture>Tracte Digne</a>
         <p>Prototip de demostració amb dades d’exemple.</p>
       </div>
-      <nav aria-label="Pàgines"><h3>Pàgines:</h3><ul><li><a href="residencies.html">Residències</a></li><li><a href="#com-funciona">Com funciona</a></li><li><a href="#preus">Preus</a></li><li><a href="#preguntes">Preguntes</a></li></ul></nav>
+      <nav aria-label="Pàgines"><h3>Pàgines:</h3><ul><li><a href="residencies.html">Residències</a></li><li><a href="#com-funciona">Com funciona</a></li><li><a href="#projecte">El projecte</a></li><li><a href="#preguntes">Preguntes</a></li></ul></nav>
       <nav aria-label="Aplicació"><h3>L’app:</h3><ul><li><a href="#app">Obrir l’app</a></li><li><a href="https://forms.gle/sc48ZjiA1UgB9bw67" target="_blank" rel="noopener">Respon l’enquesta</a></li></ul></nav>
     </div>
   </footer>
@@ -714,7 +694,7 @@ function viewProfile(){
     <div class="resident"><div class="avatar">JP</div><div><b>${esc(USER.full)}</b><span>${esc(USER.relation)} de ${esc(RESIDENT.name)}</span></div></div>
     <ul class="menu">
       <li><button data-action="lawyer">Parlar amb un advocat <small>A preu negociat</small></button></li>
-      <li><button data-action="plan">El meu pla <small>Soci</small></button></li>
+      <li><button data-action="plan">El meu pla <small>Gratuït, de moment</small></button></li>
       <li><button data-action="family">Familiars autoritzats <small>Anna Puig</small></button></li>
       <li><button data-action="export">Descarregar totes les meves dades</button></li>
     </ul>
@@ -827,7 +807,7 @@ document.addEventListener("click", async ev=>{
     case "dossier": dossierWindow(i); break;
     case "lawyer": modal(`<h2 id="modalTitle">Parlar amb un advocat:</h2><p>Explica breument el cas. Un advocat especialitzat et respondrà en 48 hores amb el preu tancat abans de començar. Si altres famílies han patit el mateix, us ajuntarem en un sol cas.</p><div class="field"><textarea id="lawTxt" placeholder="Què ha passat i què voldries aconseguir"></textarea><p class="err" id="errLaw"></p></div><div class="stack"><button class="btn" data-action="lawSend">Enviar consulta</button><button class="btn ghost" data-action="close">Cancel·lar</button></div>`); break;
     case "lawSend": if(!$("#lawTxt").value.trim()){ $("#errLaw").textContent="Explica el cas abans d’enviar la consulta."; return; } closeModal(); toast("Consulta enviada. Et respondrem en 48 hores."); break;
-    case "plan": toast("Soci: 15 € al mes. L’advocat es paga a part, al preu negociat, sense recàrrec."); break;
+    case "plan": toast("Ara mateix és gratuït. Més endavant hi haurà una petita subscripció, i t’ho direm amb temps."); break;
     case "family": toast("Anna Puig pot veure i afegir incidències"); break;
     case "export": { const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"}); const u=URL.createObjectURL(blob); const l=document.createElement("a"); l.href=u; l.download="tractedigne-dades.json"; l.click(); URL.revokeObjectURL(u); toast("Dades descarregades"); break; }
     case "reset": state=seed(); save(); go("inici"); toast("Dades d’exemple restablertes"); break;
