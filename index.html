@@ -20,11 +20,11 @@
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <style>
 :root{
-  --ink:#121614; --ink-2:#4B534E; --paper:#FAFAF8; --surface:#FFFFFF; --mist:#E7EEE9; --line:#DDE2DE;
-  --accent:#536B5A; --accent-ink:#FFFFFF; --accent-deep:#3D4E42;
-  --btn:#121614; --btn-ink:#FFFFFF; --btn-hover:#2B322E;
+  --ink:#17261D; --ink-2:#46564C; --paper:#F4F8F5; --surface:#FFFFFF; --mist:#DCEBE1; --line:#D3E0D7;
+  --accent:#2F6B47; --accent-ink:#FFFFFF; --accent-deep:#24543A;
+  --btn:#2F6B47; --btn-ink:#FFFFFF; --btn-hover:#24543A;
   --red:#C8322B; --red-soft:#FBE9E7; --green:#1E8A4C; --green-soft:#E3F4EA; --amber:#9A6412; --amber-soft:#FCF1DC;
-  --radius-s:6px; --radius-m:12px; --radius-l:22px;
+  --radius-s:8px; --radius-m:20px; --radius-l:24px;
   --font:"Atkinson Hyperlegible", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
   color-scheme:light;
 }
@@ -54,7 +54,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .btn.danger{background:var(--red);border-color:var(--red);color:#fff}
 
 /* ---------- WEB (format inspirat en dacappo.app: franja fosca, títols a l'esquerra, regles negres) ---------- */
-.on-dark{--ink:#EDF2EE;--ink-2:#A5B0A8;--paper:#0B0D0C;--surface:#141917;--mist:#1A231E;--line:#26302A;--accent:#8DB59A;--accent-ink:#0B0D0C;--accent-deep:#A9CBB5;--btn:#8DB59A;--btn-ink:#0B0D0C;--btn-hover:#A9CBB5;--red:#FF8A80;--red-soft:#3A1C1F;color:var(--ink);background:var(--paper)}
+.on-dark{color:var(--ink);background:var(--paper)}
 h1 .dot,h2 .dot{color:var(--accent)}
 .more{display:inline-block;margin-top:24px;color:var(--ink);font-weight:700;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
 .more:hover{color:var(--accent)}
@@ -77,7 +77,8 @@ h1 .dot,h2 .dot{color:var(--accent)}
 @media (max-width:380px){.topnav .links{gap:4px 8px}.topnav a.link{font-size:15px}.brand{font-size:18px;gap:8px}.topnav>.btn{padding:0 14px}}
 @media (max-width:350px){.topnav .links{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}}
 
-.hero{padding:88px 0 80px;background:radial-gradient(60% 90% at 0% 0%,rgba(83,107,90,.38),transparent 70%),radial-gradient(50% 70% at 100% 100%,rgba(83,107,90,.18),transparent 70%),var(--paper)}
+.hero{padding:88px 0 80px;background:linear-gradient(160deg,var(--mist) 0%,var(--paper) 65%)}
+@media (prefers-color-scheme: dark){.hero{background:radial-gradient(60% 90% at 0% 0%,rgba(83,107,90,.38),transparent 70%),radial-gradient(50% 70% at 100% 100%,rgba(83,107,90,.18),transparent 70%),var(--paper)}}
 .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:center}
 @media (max-width:900px){.hero .wrap{grid-template-columns:1fr;gap:44px}.hero{padding:48px 0 56px}}
 .hero h1{font-size:clamp(48px,7.4vw,92px);line-height:.98;letter-spacing:-.025em;margin:0 0 28px;font-weight:700}
@@ -85,10 +86,16 @@ h1 .dot,h2 .dot{color:var(--accent)}
 .hero .actions{display:flex;gap:12px;flex-wrap:wrap}
 .hero .btn.ghost{color:var(--ink);border-color:var(--ink-2)}
 .hero .btn.ghost:hover{background:var(--surface)}
+.stores{display:flex;gap:14px;flex-wrap:wrap;margin:26px 0 0}
+.badge{display:flex;align-items:center;gap:12px;min-height:56px;background:var(--ink);color:var(--paper);border-radius:18px;padding:8px 22px 8px 16px;text-decoration:none}
+.badge i{font-style:normal;font-size:28px;line-height:1}
+.badge small{display:block;font-size:13px;opacity:.85;line-height:1.2}
+.badge b{font-size:19px;line-height:1.2}
 .hero .fine{margin:22px 0 0;font-size:16px;color:var(--ink-2)}
 .hero .fine a{color:var(--ink-2)}
 
-.promise{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-l);padding:28px;position:relative;box-shadow:0 40px 80px -40px rgba(0,0,0,.7)}
+.promise{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-l);padding:28px;position:relative;box-shadow:0 30px 60px -30px rgba(47,107,71,.35)}
+@media (prefers-color-scheme: dark){.promise{box-shadow:0 40px 80px -40px rgba(0,0,0,.7)}}
 .promise .tag{display:inline-block;font-size:14px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--red);background:var(--red-soft);padding:5px 12px;border-radius:999px;margin-bottom:16px}
 .promise h3{margin:0 0 4px;font-size:22px}
 .promise .when{color:var(--ink-2);font-size:16px;margin:0 0 24px}
@@ -143,7 +150,7 @@ section.block p.intro{color:var(--ink-2);font-size:20px;max-width:56ch;margin:0 
 .help-card ol{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:8px;font-size:18px}
 .help-title{font-size:24px;margin:36px 0 16px}
 .help{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
-.help-card{display:flex;flex-direction:column;gap:12px;border:1px solid var(--line);border-radius:var(--radius-m);padding:28px;background:var(--surface)}
+.help-card{display:flex;flex-direction:column;gap:12px;border:1px solid var(--line);box-shadow:0 10px 30px -12px rgba(47,107,71,.18);border-radius:var(--radius-m);padding:28px;background:var(--surface)}
 .help-card h4{margin:0;font-size:22px;line-height:1.2}
 .help-card p{margin:0;color:var(--ink-2);flex:1}
 .help-card .btn{align-self:flex-start}
@@ -188,7 +195,7 @@ footer.site a.brand{margin-bottom:12px;color:var(--ink)}
   <header class="topbar on-dark">
     <div class="wrap">
       <a class="brand" href="#web" aria-label="Tracte Digne, inici">
-        <picture class="mark"><source srcset="logo/marca-fosc.png"><img src="logo/marca.png" alt="" width="38" height="37"></picture>
+        <picture class="mark"><source media="(prefers-color-scheme: dark)" srcset="logo/marca-fosc.png"><img src="logo/marca.png" alt="" width="38" height="37"></picture>
         Tracte Digne
       </a>
       <nav class="topnav" aria-label="Seccions">
@@ -215,7 +222,8 @@ footer.site a.brand{margin-bottom:12px;color:var(--ink)}
             <a class="btn ghost" href="https://forms.gle/sc48ZjiA1UgB9bw67" target="_blank" rel="noopener">Vull ser-hi</a>
           </div>
           <p class="fine">Ara mateix és gratuït. <a href="#projecte">Un projecte que comença.</a></p>
-          <p class="fine"><b>Al mòbil:</b> no cal baixar res d’una botiga. <a href="#mobil">Mira com desar-la a la pantalla d’inici.</a></p>
+          <div class="stores"><a class="badge" href="#mobil"><i aria-hidden="true">🤖</i><span><small>Instal·la-la a</small><b>Android</b></span></a><a class="badge" href="#mobil"><i aria-hidden="true">🍎</i><span><small>Instal·la-la a</small><b>iPhone</b></span></a></div>
+          <p class="fine">No cal baixar res d’una botiga. <a href="#mobil">Mira com fer-ho en dos minuts.</a></p>
         </div>
         <article class="promise" aria-label="Exemple de promeses pendents">
           <span class="tag">Promeses pendents</span>
@@ -347,7 +355,7 @@ footer.site a.brand{margin-bottom:12px;color:var(--ink)}
   <footer class="site on-dark">
     <div class="wrap">
       <div>
-        <a class="brand" href="#web" aria-label="Tracte Digne, inici"><picture class="mark"><source srcset="logo/marca-fosc.png"><img src="logo/marca.png" alt="" width="38" height="37"></picture>Tracte Digne</a>
+        <a class="brand" href="#web" aria-label="Tracte Digne, inici"><picture class="mark"><source media="(prefers-color-scheme: dark)" srcset="logo/marca-fosc.png"><img src="logo/marca.png" alt="" width="38" height="37"></picture>Tracte Digne</a>
         <p>Prototip de demostració amb dades d’exemple.</p>
       </div>
       <nav aria-label="Pàgines"><h3>Pàgines:</h3><ul><li><a href="residencies.html">Residències</a></li><li><a href="#com-funciona">Com funciona</a></li><li><a href="#projecte">El projecte</a></li><li><a href="#preguntes">Preguntes</a></li></ul></nav>
