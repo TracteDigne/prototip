@@ -28,15 +28,6 @@
   --font:"Atkinson Hyperlegible", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
   color-scheme:light;
 }
-@media (prefers-color-scheme: dark){
-  :root{
-    --ink:#EDF2EE; --ink-2:#A5B0A8; --paper:#0B0D0C; --surface:#141917; --mist:#1A231E; --line:#26302A;
-    --accent:#8DB59A; --accent-ink:#0B0D0C; --accent-deep:#A9CBB5;
-    --btn:#8DB59A; --btn-ink:#0B0D0C; --btn-hover:#A9CBB5;
-    --red:#FF8A80; --red-soft:#3A1C1F; --green:#6FD39A; --green-soft:#15342A; --amber:#F2C066; --amber-soft:#3A2E14;
-    color-scheme:dark;
-  }
-}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
@@ -78,7 +69,6 @@ h1 .dot,h2 .dot{color:var(--accent)}
 @media (max-width:350px){.topnav .links{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}}
 
 .hero{padding:88px 0 80px;background:linear-gradient(160deg,var(--mist) 0%,var(--paper) 65%)}
-@media (prefers-color-scheme: dark){.hero{background:radial-gradient(60% 90% at 0% 0%,rgba(83,107,90,.38),transparent 70%),radial-gradient(50% 70% at 100% 100%,rgba(83,107,90,.18),transparent 70%),var(--paper)}}
 .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:center}
 @media (max-width:900px){.hero .wrap{grid-template-columns:1fr;gap:44px}.hero{padding:48px 0 56px}}
 .hero h1{font-size:clamp(48px,7.4vw,92px);line-height:.98;letter-spacing:-.025em;margin:0 0 28px;font-weight:700}
@@ -95,7 +85,6 @@ h1 .dot,h2 .dot{color:var(--accent)}
 .hero .fine a{color:var(--ink-2)}
 
 .promise{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-l);padding:28px;position:relative;box-shadow:0 30px 60px -30px rgba(47,107,71,.35)}
-@media (prefers-color-scheme: dark){.promise{box-shadow:0 40px 80px -40px rgba(0,0,0,.7)}}
 .promise .tag{display:inline-block;font-size:14px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--red);background:var(--red-soft);padding:5px 12px;border-radius:999px;margin-bottom:16px}
 .promise h3{margin:0 0 4px;font-size:22px}
 .promise .when{color:var(--ink-2);font-size:16px;margin:0 0 24px}
@@ -195,7 +184,7 @@ footer.site a.brand{margin-bottom:12px;color:var(--ink)}
   <header class="topbar on-dark">
     <div class="wrap">
       <a class="brand" href="#web" aria-label="Tracte Digne, inici">
-        <picture class="mark"><source media="(prefers-color-scheme: dark)" srcset="logo/marca-fosc.png"><img src="logo/marca.png" alt="" width="38" height="37"></picture>
+        <picture class="mark"><img src="logo/marca.png" alt="" width="38" height="37"></picture>
         Tracte Digne
       </a>
       <nav class="topnav" aria-label="Seccions">
@@ -355,7 +344,7 @@ footer.site a.brand{margin-bottom:12px;color:var(--ink)}
   <footer class="site on-dark">
     <div class="wrap">
       <div>
-        <a class="brand" href="#web" aria-label="Tracte Digne, inici"><picture class="mark"><source media="(prefers-color-scheme: dark)" srcset="logo/marca-fosc.png"><img src="logo/marca.png" alt="" width="38" height="37"></picture>Tracte Digne</a>
+        <a class="brand" href="#web" aria-label="Tracte Digne, inici"><picture class="mark"><img src="logo/marca.png" alt="" width="38" height="37"></picture>Tracte Digne</a>
         <p>Prototip de demostració amb dades d’exemple.</p>
       </div>
       <nav aria-label="Pàgines"><h3>Pàgines:</h3><ul><li><a href="residencies.html">Residències</a></li><li><a href="#com-funciona">Com funciona</a></li><li><a href="#projecte">El projecte</a></li><li><a href="#preguntes">Preguntes</a></li></ul></nav>
