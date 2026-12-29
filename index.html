@@ -140,6 +140,7 @@ section.block p.intro{color:var(--ink-2);font-size:20px;max-width:56ch;margin:0 
 
 /* Un projecte que comença */
 .lead-s{color:var(--ink-2);font-size:20px;max-width:62ch;margin:0 0 8px}
+.help-card ol{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:8px;font-size:18px}
 .help-title{font-size:24px;margin:36px 0 16px}
 .help{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
 .help-card{display:flex;flex-direction:column;gap:12px;border:1px solid var(--line);border-radius:var(--radius-m);padding:28px;background:var(--surface)}
@@ -197,7 +198,7 @@ footer.site a.brand{margin-bottom:12px;color:var(--ink)}
         <a class="link" href="#projecte">El projecte</a>
         <a class="link" href="#preguntes">Preguntes</a>
         </span>
-        <a class="btn small" href="#app">Prova l’app</a>
+        <a class="btn small" href="https://app.tractedigne.cat" rel="noopener">Entra a l’app</a>
       </nav>
     </div>
   </header>
@@ -209,7 +210,7 @@ footer.site a.brand{margin-bottom:12px;color:var(--ink)}
           <h1>Defensem el resident<span class="dot">:</span></h1>
           <p class="lead">Tracte Digne guarda cada incidència, cada resposta i cada promesa de la residència. Perquè el teu familiar estigui ben atès, i perquè, quan calgui reclamar, tinguis les proves.</p>
           <div class="actions">
-            <a class="btn" href="#app">Prova l’app</a>
+            <a class="btn" href="https://app.tractedigne.cat" rel="noopener">Entra a l’app</a>
             <a class="btn ghost" href="https://forms.gle/sc48ZjiA1UgB9bw67" target="_blank" rel="noopener">Vull ser-hi</a>
           </div>
           <p class="fine">Ara mateix és gratuït. <a href="#projecte">Un projecte que comença.</a></p>
@@ -256,7 +257,33 @@ footer.site a.brand{margin-bottom:12px;color:var(--ink)}
           <div><dt>Nota de la residència</dt><dd>Una nota de 0 a 10 feta amb incidències verificades, no amb opinions soltes.</dd></div>
           <div><dt>Advocats quan cal</dt><dd>Advocats especialitzats en dret social i sanitari. Quan el mateix problema afecta diverses famílies, portem el cas junts.</dd></div>
         </dl>
-        <p><a class="more" href="#app">Prova-ho a l’app</a></p>
+        <p><a class="more" href="https://app.tractedigne.cat" rel="noopener">Entra a l’app</a> · <a class="more" href="#mobil">Com tenir-la al mòbil</a></p>
+      </div>
+    </section>
+
+    <section class="block" id="mobil">
+      <div class="wrap head">
+        <h2>L’app al mòbil:</h2>
+        <p class="intro">No cal baixar res d’una botiga. Entra a <a href="https://app.tractedigne.cat" rel="noopener"><b>app.tractedigne.cat</b></a> i desa-la a la pantalla d’inici. Així s’obre com qualsevol altra app.</p>
+        <div class="help">
+          <div class="help-card">
+            <h4>iPhone</h4>
+            <ol>
+              <li>Obre l’adreça amb <b>Safari</b>.</li>
+              <li>Prem el botó de <b>compartir</b> (el quadrat amb una fletxa cap amunt).</li>
+              <li>Tria <b>«Afegeix a la pantalla d’inici»</b>.</li>
+            </ol>
+          </div>
+          <div class="help-card">
+            <h4>Android</h4>
+            <ol>
+              <li>Obre l’adreça amb <b>Chrome</b>.</li>
+              <li>Prem el menú dels <b>tres punts</b>.</li>
+              <li>Tria <b>«Instal·la l’aplicació»</b>.</li>
+            </ol>
+          </div>
+        </div>
+        <p class="lead-s">Entres amb el teu correu, sense contrasenya: t’enviem un enllaç. <b>Ara és una versió de proves: no hi posis dades reals.</b></p>
       </div>
     </section>
 
@@ -269,8 +296,8 @@ footer.site a.brand{margin-bottom:12px;color:var(--ink)}
         <div class="help">
           <div class="help-card">
             <h4>Prova-ho</h4>
-            <p>Entra a l’app d’exemple, mira com funciona i digue’ns què t’ha semblat clar i què no.</p>
-            <a class="btn ghost" href="#app">Prova l’app</a>
+            <p>Entra a l’app, mira com funciona i digue’ns què t’ha semblat clar i què no. És una versió de proves: no hi posis dades reals.</p>
+            <a class="btn ghost" href="https://app.tractedigne.cat" rel="noopener">Entra a l’app</a>
           </div>
           <div class="help-card">
             <h4>Valora-la i ajuda’ns a millorar-la</h4>
@@ -321,7 +348,7 @@ footer.site a.brand{margin-bottom:12px;color:var(--ink)}
         <p>Prototip de demostració amb dades d’exemple.</p>
       </div>
       <nav aria-label="Pàgines"><h3>Pàgines:</h3><ul><li><a href="residencies.html">Residències</a></li><li><a href="#com-funciona">Com funciona</a></li><li><a href="#projecte">El projecte</a></li><li><a href="#preguntes">Preguntes</a></li></ul></nav>
-      <nav aria-label="Aplicació"><h3>L’app:</h3><ul><li><a href="#app">Obrir l’app</a></li><li><a href="https://forms.gle/sc48ZjiA1UgB9bw67" target="_blank" rel="noopener">Respon l’enquesta</a></li></ul></nav>
+      <nav aria-label="Aplicació"><h3>L’app:</h3><ul><li><a href="https://app.tractedigne.cat" rel="noopener">Entra a l’app</a></li><li><a href="#mobil">L’app al mòbil</a></li><li><a href="https://forms.gle/sc48ZjiA1UgB9bw67" target="_blank" rel="noopener">Respon l’enquesta</a></li></ul></nav>
     </div>
   </footer>
 </div>
