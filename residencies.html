@@ -203,7 +203,7 @@ footer.site p{margin:0 0 8px;max-width:90ch}
 <a class="link" href="index.html">Inici</a>
       <a class="link" href="residencies.html" aria-current="page">Residències</a>
         </span>
-      <button class="btn small ghost" type="button" id="userBtn">Entra</button>
+      <a class="btn small ghost" href="https://app.tractedigne.cat" rel="noopener">Entra a l’app</a>
     </nav>
   </div>
 </header>
@@ -242,7 +242,7 @@ footer.site p{margin:0 0 8px;max-width:90ch}
 
 <footer class="site">
   <div class="wrap">
-    <p><b>Prototip de demostració.</b> Les ressenyes i el registre només es guarden en aquest navegador. No s’envia cap correu ni es publica res. Les ressenyes de la «Residència Els Til·lers» són d’exemple: és una residència inventada.</p>
+    <p><b>Versió de proves.</b> Les ressenyes i les notes són de l’app: hi pots entrar amb el correu, sense contrasenya. L’app encara és de proves i no s’hi ha de posar cap dada real.</p>
     <p>Dades de les residències: Registre d’entitats, serveis i establiments socials, Generalitat de Catalunya (dades obertes). Ubicació: geocodificador de l’Institut Cartogràfic i Geològic de Catalunya, a partir de l’adreça. Quan no s’ha trobat l’adreça, la residència surt al centre del municipi.</p>
   </div>
 </footer>
@@ -258,9 +258,7 @@ footer.site p{margin:0 0 8px;max-width:90ch}
 "use strict";
 const $ = (s, r=document) => r.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const KEY_R = "tractedigne-ressenyes-v1", KEY_U = "tractedigne-usuari-v1";
-const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch(e){ return d; } };
-const store = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){ toast("No s’ha pogut desar en aquest navegador."); } };
+const APP = "https://app.tractedigne.cat";
 const num = (v, d=1) => v.toFixed(d).replace(".", ",");
 const fmtDate = d => new Date(d).toLocaleDateString("ca-ES",{month:"long",year:"numeric"});
 
@@ -281,32 +279,15 @@ const TIT = {p:"Pública", s:"Privada d’iniciativa social", m:"Privada mercant
 
 /* ---------- Dades ---------- */
 const RAW = JSON.parse($("#dades").textContent);
-const EXAMPLE = {id:"EXEMPLE", nom:"Residència Els Til·lers (exemple)", muni:"Granollers", com:"Vallès Oriental", adr:"Adreça inventada", cp:"", places:120, titular:"Fundació d’exemple", q:"s", lat:41.6079, lon:2.2876, tipus:"a", tel:"", prec:"m", example:true};
-const RES = [EXAMPLE].concat(RAW.map(r => ({id:r[0], nom:r[1], muni:r[2], com:r[3], adr:r[4], cp:r[5], places:r[6], titular:r[7], q:r[8], lat:r[9], lon:r[10], tipus:r[11], tel:r[12], prec:r[13]||"m"})));
+const RES = RAW.map(r => ({id:r[0], nom:r[1], muni:r[2], com:r[3], adr:r[4], cp:r[5], places:r[6], titular:r[7], q:r[8], lat:r[9], lon:r[10], tipus:r[11], tel:r[12], prec:r[13]||"m"}));
 const BY_ID = Object.fromEntries(RES.map(r => [r.id, r]));
 RES.forEach(r => { r.key = (r.nom + " " + r.muni + " " + r.com).normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase(); });
 
-const R = (o) => Object.fromEntries(ASPECTS.map(([k],i) => [k, o[i]]));
-const SAMPLE = [
-  {id:"x1", res:"EXEMPLE", name:"Montse", rel:"familiar", when:"2026-10-02", rec:true, r:R([5,4,3,4,4,4,3,4,4]), text:"La meva mare hi viu des de fa dos anys. Les auxiliars de la tarda són un encant. Al torn de nit hi falta gent, i es nota quan truca el timbre.", reply:{when:"2026-10-06", text:"Gràcies pel comentari. Des de novembre hem reforçat el torn de nit amb una persona més a cada planta."}},
-  {id:"x2", res:"EXEMPLE", name:"Jordi", rel:"familiar", when:"2026-09-28", rec:false, r:R([3,2,2,3,3,2,2,3,2]), text:"Hi ha hagut errors amb la medicació del meu pare. Ho vam dir a la reunió de famílies i ens van dir que canviarien el sistema. Encara esperem."},
-  {id:"x3", res:"EXEMPLE", name:"Teresa", rel:"resident", when:"2026-09-15", rec:true, r:R([4,4,3,2,4,3,3,5,3]), text:"M’agraden molt els tallers de la terapeuta. El menjar és sempre igual i sovint arriba fred."},
-  {id:"x4", res:"EXEMPLE", name:"Anna", rel:"familiar", when:"2026-08-20", rec:false, r:R([4,3,2,3,3,2,1,2,2]), text:"Aquest estiu vam tenir 30 graus a l’habitació durant setmanes. A l’agost no hi havia fisioterapeuta."},
-  {id:"x5", res:"EXEMPLE", name:"Pere", rel:"familiar", when:"2026-07-11", rec:true, r:R([4,4,3,4,3,3,3,3,3]), text:"En general bé. Ens agradaria que ens avisessin abans quan hi ha canvis en el tractament."},
-  {id:"x6", res:"EXEMPLE", name:"Rosa", rel:"familiar", when:"2026-06-03", rec:true, r:R([5,4,3,4,2,3,3,4,3]), text:"Molt bon tracte. Però es perd molta roba a la bugaderia i en tornen peces d’altres persones."}
-];
-let mine = load(KEY_R, []);
-// Les ressenyes de prova guardades abans no tenen la nota de l’habitació: s’hi posa la mateixa que les instal·lacions.
-mine.forEach(x => { if(x.r && x.r.habitacio == null) x.r.habitacio = x.r.instal; });
-let user = load(KEY_U, null);
-const reviewsOf = id => SAMPLE.concat(mine).filter(x => x.res === id).sort((a,b) => b.when.localeCompare(a.when));
-function stats(id){
-  const list = reviewsOf(id); if(!list.length) return null;
-  const by = Object.fromEntries(ASPECTS.map(([k]) => [k, list.reduce((s,x) => s + x.r[k], 0) / list.length]));
-  const avg = Object.values(by).reduce((a,b) => a+b, 0) / ASPECTS.length;
-  return {n:list.length, avg, by, rec: Math.round(100 * list.filter(x => x.rec).length / list.length)};
-}
 const MIN_REVIEWS = 5;
+// Notes de l’app (només dades agregades de ressenyes publicades). Si no es poden carregar, la web funciona igual, sense notes.
+let NOTES = {};
+const stats = id => { const x = NOTES[id]; return x && x.nota != null ? {n:x.n, avg:Number(x.nota), by:x.aspectes, rec:x.rec} : null; };
+fetch(APP + "/api/notes").then(r => r.ok ? r.json() : {}).then(d => { NOTES = d || {}; update(); Object.keys(NOTES).forEach(refreshPin); if(selected && $("#modal").classList.contains("open")) showResidence(selected); }).catch(() => {});
 function starsHTML(v){
   const full = Math.round(v);
   return `<span class="stars" aria-hidden="true">${"★".repeat(full)}<span class="off">${"★".repeat(5-full)}</span></span>`;
@@ -329,7 +310,6 @@ function filtered(){
     places: (a,b) => b.places - a.places
   }[ord];
   list.sort(cmp);
-  if(ord === "nom" && !q && !com && !tit) list = [EXAMPLE].concat(list.filter(r => r !== EXAMPLE));
   return list;
 }
 function itemHTML(r){
@@ -392,8 +372,7 @@ function showResidence(id){
   const r = BY_ID[id]; if(!r) return;
   select(id);
   history.replaceState(null, "", "#" + id);
-  const s = stats(id), list = reviewsOf(id);
-  const already = user && mine.some(x => x.res === id && x.email === user.email);
+  const s = stats(id);
   const summary = s ? `
     <div class="summary">
       <div class="big">${num(s.avg)}<small> sobre 5</small></div>
@@ -401,16 +380,14 @@ function showResidence(id){
       ${s.n < MIN_REVIEWS ? `<p><span class="pill amber">Nota provisional</span> Amb ${MIN_REVIEWS} ressenyes o més serà definitiva.</p>` : ""}</div>
     </div>
     <h3>Cada aspecte:</h3>
-    <div class="aspects">${ASPECTS.map(([k,l]) => `<div class="aspect"><div>${esc(l)} <span>${num(s.by[k])}</span></div><i><em style="width:${s.by[k]*20}%"></em></i></div>`).join("")}</div>`
+    <div class="aspects">${ASPECTS.filter(([k]) => s.by[k] != null).map(([k,l]) => `<div class="aspect"><div>${esc(l)} <span>${num(Number(s.by[k]))}</span></div><i><em style="width:${Number(s.by[k])*20}%"></em></i></div>`).join("")}</div>`
     : `<div class="empty"><p><b>Encara no té ressenyes.</b> Si hi tens un familiar, o hi vius, pots ser la primera persona a explicar com hi tracten els residents.</p></div>`;
   openModal(`
-    ${r.example ? `<p class="notice">Residència inventada per ensenyar com funciona. Les ressenyes són d’exemple.</p>` : ""}
     <h2 id="modalTitle">${esc(r.nom)}</h2>
     <p class="sub">${esc(r.adr)}${r.cp?`, ${esc(r.cp)}`:""} · ${esc(r.muni)} (${esc(r.com)})</p>
-    ${r.example?"":`<p class="sub">${{a:"Ubicació al mapa: exacta.",c:"Ubicació al mapa: el carrer, sense el número exacte.",m:"Ubicació al mapa: aproximada, al centre del municipi."}[r.prec]} <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(r.nom+", "+r.adr+", "+r.muni)}" target="_blank" rel="noopener">Obrir a Google Maps</a></p>`}
+    ${`<p class="sub">${{a:"Ubicació al mapa: exacta.",c:"Ubicació al mapa: el carrer, sense el número exacte.",m:"Ubicació al mapa: aproximada, al centre del municipi."}[r.prec]} <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(r.nom+", "+r.adr+", "+r.muni)}" target="_blank" rel="noopener">Obrir a Google Maps</a></p>`}
     ${summary}
-    <div class="stack">${already ? `<p class="note">Ja hi has escrit una ressenya.</p>` : `<button type="button" class="btn block" data-write="${esc(id)}">Escriu una ressenya</button>`}</div>
-    ${list.length ? `<h3>Ressenyes:</h3><ul class="reviews">${list.map(reviewHTML).join("")}</ul>` : ""}
+    <div class="stack"><a class="btn block" href="${APP}/residencies/${encodeURIComponent(id)}" rel="noopener">${s ? "Llegeix les ressenyes i escriu-ne una" : "Escriu la primera ressenya"}</a><p class="note">S’obre a l’app. Hi entres amb el correu, sense contrasenya.</p></div>
     <h3>Dades oficials:</h3>
     <dl class="facts">
       <dt>Tipus</dt><dd>${r.tipus==="l"?"Llar residència":"Residència assistida"}</dd>
@@ -418,83 +395,16 @@ function showResidence(id){
       <dt>Titularitat</dt><dd>${esc(TIT[r.q] || "No consta")}</dd>
       <dt>Entitat titular</dt><dd>${esc(r.titular || "No consta")}</dd>
       ${r.tel?`<dt>Telèfon</dt><dd><a href="tel:${esc(r.tel)}">${esc(r.tel.replace(/(\d{3})(\d{3})(\d{3})/,"$1 $2 $3"))}</a></dd>`:""}
-      ${r.example?"":`<dt>Núm. de registre</dt><dd>${esc(r.id)}</dd>`}
+      <dt>Núm. de registre</dt><dd>${esc(r.id)}</dd>
     </dl>
-    <p class="note" style="margin-top:16px">La residència té dret a respondre cada ressenya. Les ressenyes es revisen abans de publicar-les: no s’hi publiquen noms de treballadors ni dades de salut d’altres persones.</p>`);
+    <p class="note" style="margin-top:16px">La nota ve de les ressenyes de les famílies a l’app. No s’hi publiquen noms de treballadors ni dades de salut d’altres persones.</p>`);
 }
-function reviewHTML(x){
-  const avg = ASPECTS.reduce((s,[k]) => s + x.r[k], 0) / ASPECTS.length;
-  const own = user && x.email === user.email;
-  return `<li class="review">
-    <div class="who"><b>${esc(x.name)}</b><span>${esc(RELS[x.rel] || "")} · ${fmtDate(x.when)}</span>${own?`<span class="pill green">La teva ressenya</span>`:""}</div>
-    <div style="margin-top:6px">${starsHTML(avg)} <b>${num(avg)}</b></div>
-    ${x.text?`<p>${esc(x.text)}</p>`:""}
-    <div class="rec ${x.rec?"yes":"no"}">${x.rec?"✓ La recomana":"✗ No la recomana"}</div>
-    ${x.reply?`<div class="reply"><b>Resposta de la residència · ${fmtDate(x.reply.when)}</b>${esc(x.reply.text)}</div>`:""}
-    ${own?`<button type="button" class="btn small ghost" style="margin-top:10px" data-del="${esc(x.id)}">Esborrar la meva ressenya</button>`:""}
-  </li>`;
-}
-
 /* ---------- Filtres plegats al mòbil ---------- */
 $("#moreFilters").addEventListener("click", e => {
   const open = e.currentTarget.closest("form").classList.toggle("open");
   e.currentTarget.setAttribute("aria-expanded", open);
   e.currentTarget.textContent = open ? "Amaga els filtres" : "Filtres i ordre";
 });
-
-/* ---------- Registre ---------- */
-function renderUser(){ $("#userBtn").textContent = user ? user.name : "Entra"; }
-function showLogin(thenWrite){
-  openModal(`
-    <h2 id="modalTitle">Entra o registra’t:</h2>
-    <p class="sub">Per escriure una ressenya cal un compte. No cal contrasenya: t’enviem un enllaç al correu.</p>
-    <p class="notice">Prototip: no s’envia cap correu. El compte només es guarda en aquest navegador.</p>
-    <form id="loginForm" novalidate data-then="${esc(thenWrite||"")}">
-      <div class="field"><label for="lName">Nom que es veurà a les ressenyes</label><input id="lName" autocomplete="given-name" placeholder="Per exemple: Montse, o Montse P."><p class="help">Pots posar només el nom de pila o un àlies.</p><p class="err" id="eName"></p></div>
-      <div class="field" style="margin-top:14px"><label for="lMail">Correu electrònic</label><input id="lMail" type="email" autocomplete="email" inputmode="email"><p class="help">No es mostra mai.</p><p class="err" id="eMail"></p></div>
-      <label class="check"><input type="checkbox" id="lOk"><span>Accepto les normes: explico fets que conec, no poso noms de treballadors ni dades de salut d’altres persones, i no insulto ningú.</span></label>
-      <p class="err" id="eOk"></p>
-      <div class="stack"><button class="btn block" type="submit">Envia’m l’enllaç</button></div>
-    </form>`);
-}
-function showAccount(){
-  const n = mine.filter(x => x.email === user.email).length;
-  openModal(`
-    <h2 id="modalTitle">El meu compte:</h2>
-    <dl class="facts"><dt>Nom</dt><dd>${esc(user.name)}</dd><dt>Correu</dt><dd>${esc(user.email)}</dd><dt>Ressenyes</dt><dd>${n}</dd></dl>
-    <div class="stack"><button type="button" class="btn ghost block" data-logout>Surt del compte</button></div>`);
-}
-
-/* ---------- Escriure una ressenya ---------- */
-let draft = null;
-function showWrite(id){
-  if(!user){ showLogin(id); return; }
-  const r = BY_ID[id];
-  draft = {res:id, rel:null, rec:null};
-  openModal(`
-    <h2 id="modalTitle">Ressenya de ${esc(r.nom)}:</h2>
-    <p class="sub">Puntua cada aspecte de l’1 (molt malament) al 5 (molt bé). Pensa en els darrers 12 mesos.</p>
-    <form id="writeForm" novalidate>
-      <div class="field"><span class="lbl" id="relLbl">Quina relació hi tens?</span>
-        <div class="seg" role="group" aria-labelledby="relLbl">${Object.entries(RELS).map(([k,l]) => `<button type="button" data-rel="${k}" aria-pressed="false">${l==="Familiar"?"Hi tinc un familiar":"Hi visc"}</button>`).join("")}</div>
-        <p class="err" id="eRel"></p></div>
-      ${ASPECTS.map(([k,l,h]) => `<fieldset class="rate"><legend>${esc(l)}</legend><span class="hint">${esc(h)}</span>
-        <div class="opts">${[1,2,3,4,5].map(v => `<input type="radio" name="${k}" id="${k}${v}" value="${v}"><label for="${k}${v}">${v}</label>`).join("")}</div>
-        <div class="scale"><span>Molt malament</span><span>Molt bé</span></div>
-        <p class="err" id="e_${k}"></p></fieldset>`).join("")}
-      <div class="field" style="margin-top:14px"><span class="lbl" id="recLbl">La recomanaries a una altra família?</span>
-        <div class="seg" role="group" aria-labelledby="recLbl"><button type="button" data-rec="1" aria-pressed="false">Sí</button><button type="button" data-rec="0" aria-pressed="false">No</button></div>
-        <p class="err" id="eRec"></p></div>
-      <div class="field" style="margin-top:14px"><label for="wText">Explica-ho amb les teves paraules (opcional)</label>
-        <textarea id="wText" maxlength="1500" placeholder="Què funciona bé, què caldria millorar, si han complert el que van prometre…"></textarea>
-        <p class="help">No hi posis noms de treballadors ni dades de salut d’altres residents.</p></div>
-      <label class="check"><input type="checkbox" id="wOk"><span>Explico fets que he viscut jo o el meu familiar.</span></label>
-      <p class="err" id="eOk"></p>
-      <div class="stack"><button class="btn block" type="submit">Publicar la ressenya</button><button class="btn ghost block" type="button" data-open="${esc(id)}">Cancel·lar</button></div>
-      <p class="note" style="margin-top:12px">A la versió real, les ressenyes es revisen abans de publicar-les.</p>
-    </form>`);
-}
-const NAME_RX = /\b(senyor|senyora|sr\.?|sra\.?|infermer[a]?|auxiliar|doctor[a]?|dr\.?|dra\.?)\s+[A-ZÀ-Ú][a-zà-ú]+/;
 
 /* ---------- Esdeveniments ---------- */
 let toastTimer;
@@ -506,54 +416,10 @@ document.addEventListener("click", e => {
   if(t.dataset.open){ showResidence(t.dataset.open); if(map) map.closePopup(); return; }
   if(t.hasAttribute("data-more")){ limit += 60; renderList(); return; }
   if(t.hasAttribute("data-close")){ closeModal(); return; }
-  if(t.dataset.write){ showWrite(t.dataset.write); return; }
-  if(t.dataset.rel){ draft.rel = t.dataset.rel; t.parentElement.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b === t)); $("#eRel").textContent = ""; return; }
-  if(t.dataset.rec){ draft.rec = t.dataset.rec === "1"; t.parentElement.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b === t)); $("#eRec").textContent = ""; return; }
-  if(t.dataset.del){ if(!confirm("Segur que vols esborrar la teva ressenya?")) return; const x = mine.find(m => m.id === t.dataset.del); mine = mine.filter(m => m.id !== t.dataset.del); store(KEY_R, mine); renderList(); refreshPin(x.res); showResidence(x.res); toast("Ressenya esborrada"); return; }
-  if(t.hasAttribute("data-logout")){ user = null; try{ localStorage.removeItem(KEY_U); }catch(err){} renderUser(); closeModal(); toast("Has sortit del compte"); return; }
-  if(t.id === "userBtn"){ user ? showAccount() : showLogin(); return; }
 });
 $("#modal").addEventListener("click", e => { if(e.target.id === "modal") closeModal(); });
 document.addEventListener("keydown", e => { if(e.key === "Escape" && $("#modal").classList.contains("open")) closeModal(); });
-document.addEventListener("change", e => {
-  if(e.target.type === "radio"){ const el = $("#e_" + e.target.name); if(el) el.textContent = ""; }
-  if((e.target.id === "wOk" || e.target.id === "lOk") && e.target.checked){ const el = $("#eOk"); if(el) el.textContent = ""; }
-});
-
-document.addEventListener("submit", e => {
-  e.preventDefault();
-  const f = e.target;
-  if(f.id === "loginForm"){
-    const name = $("#lName").value.trim(), email = $("#lMail").value.trim().toLowerCase();
-    let ok = true;
-    $("#eName").textContent = name ? "" : "Escriu el nom que vols que es vegi."; ok = ok && !!name;
-    const mailOk = /^\S+@\S+\.\S+$/.test(email); $("#eMail").textContent = mailOk ? "" : "Escriu un correu vàlid."; ok = ok && mailOk;
-    $("#eOk").textContent = $("#lOk").checked ? "" : "Cal acceptar les normes."; ok = ok && $("#lOk").checked;
-    if(!ok) return;
-    user = {name: name.slice(0,40), email}; store(KEY_U, user); renderUser();
-    toast("Benvingut o benvinguda, " + user.name);
-    f.dataset.then ? showWrite(f.dataset.then) : closeModal();
-    return;
-  }
-  if(f.id === "writeForm"){
-    let first = null; const err = (id, msg) => { const el = $("#" + id); el.textContent = msg; if(msg && !first) first = el; };
-    err("eRel", draft.rel ? "" : "Tria quina relació hi tens.");
-    const r = {};
-    ASPECTS.forEach(([k]) => { const v = f.querySelector(`input[name="${k}"]:checked`); r[k] = v ? +v.value : 0; err("e_" + k, v ? "" : "Tria una puntuació de l’1 al 5."); });
-    err("eRec", draft.rec === null ? "Respon si la recomanaries." : "");
-    const text = $("#wText").value.trim();
-    err("eOk", $("#wOk").checked ? "" : "Cal confirmar-ho per publicar.");
-    if(!first && NAME_RX.test(text)){ toast("Sembla que hi ha el nom d’una persona. Treu-lo, si us plau."); $("#wText").focus(); return; }
-    if(first){ first.closest(".field,.rate,label")?.scrollIntoView({behavior:"smooth", block:"center"}); return; }
-    mine.push({id:"u" + Date.now(), res:draft.res, name:user.name, email:user.email, rel:draft.rel, when:new Date().toISOString().slice(0,10), rec:draft.rec, r, text});
-    store(KEY_R, mine);
-    renderList(); refreshPin(draft.res); showResidence(draft.res);
-    toast("Gràcies! La teva ressenya ja es veu.");
-  }
-});
-
 /* ---------- Inici ---------- */
-renderUser();
 initMap();
 update();
 const startId = decodeURIComponent(location.hash.slice(1));
