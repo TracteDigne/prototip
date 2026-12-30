@@ -69,6 +69,8 @@ button,input,select,textarea{font:inherit;color:inherit}
 .intro{padding:40px 0 24px}
 .intro h1{font-size:clamp(34px,5vw,56px);line-height:1.05;letter-spacing:-.02em;margin:0 0 12px}
 .intro p{color:var(--ink-2);font-size:20px;max-width:60ch;margin:0}
+.intro p.seriositat{margin-top:14px;font-size:18px;background:var(--mist);border-radius:var(--radius-s);padding:12px 16px}
+.intro p.seriositat b{color:var(--ink)}
 
 .filters{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:12px;padding-bottom:20px}
 @media (max-width:900px){.filters{grid-template-columns:1fr 1fr}.filters .q{grid-column:1/-1}}
@@ -201,9 +203,9 @@ footer.site p{margin:0 0 8px;max-width:90ch}
     <nav class="topnav" aria-label="Seccions">
       <span class="links">
 <a class="link" href="index.html">Inici</a>
-      <a class="link" href="residencies.html" aria-current="page">Residències</a>
+      <a class="link" href="residencies.html" aria-current="page">Busca residències</a>
         </span>
-      <a class="btn small ghost" href="https://app.tractedigne.cat" rel="noopener">Entra a l’app</a>
+      <a class="btn small ghost" href="https://app.tractedigne.cat" rel="noopener">Registra’t o entra</a>
     </nav>
   </div>
 </header>
@@ -212,7 +214,8 @@ footer.site p{margin:0 0 8px;max-width:90ch}
   <section class="intro">
     <div class="wrap">
       <h1>Residències de Catalunya:</h1>
-      <p>Totes les residències per a gent gran del registre oficial de la Generalitat. Busca la del teu familiar, mira què en diuen altres famílies i explica com hi tracten els residents.</p>
+      <p>Totes les residències per a gent gran del registre oficial de la Generalitat. Busca la del teu familiar i mira què en diuen les famílies que fan servir Tracte Digne.</p>
+      <p class="seriositat"><b>Ens prenem molt seriosament les valoracions.</b> Les ressenyes són de famílies que fan servir l’app, i podem contactar personalment amb qui les escriu per demanar-li explicacions i assegurar-nos que són reals i ben fonamentades.</p>
     </div>
   </section>
 

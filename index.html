@@ -60,7 +60,8 @@ h1 .dot,h2 .dot{color:var(--accent)}
 @media (max-width:760px){
   .topbar .wrap{height:auto;min-height:68px;flex-wrap:wrap;row-gap:0;padding-top:8px}
   .topnav{display:contents}
-  .topnav>.btn{order:2}
+  .topnav>.btn{order:2;padding:0 16px;font-size:16px;white-space:nowrap}
+  .brand{font-size:18px}
   .topnav .links{order:3;flex-basis:100%;display:flex;justify-content:space-between;gap:6px 16px;flex-wrap:wrap;padding:4px 0 8px}
   .topnav a.link{display:inline-flex;align-items:center;min-height:44px;font-size:16px}
 }
@@ -82,6 +83,9 @@ h1 .dot,h2 .dot{color:var(--accent)}
 .badge i{font-style:normal;font-size:28px;line-height:1}
 .badge small{display:block;font-size:13px;opacity:.85;line-height:1.2}
 .badge b{font-size:19px;line-height:1.2}
+.hero .steps{margin:22px 0 0;padding-left:22px;font-size:18px;color:var(--ink-2)}
+.hero .steps li{margin:6px 0}
+.hero .steps b{color:var(--ink)}
 .hero .fine{margin:22px 0 0;font-size:16px;color:var(--ink-2)}
 .hero .fine a{color:var(--ink-2)}
 
@@ -190,13 +194,12 @@ footer.site a.brand{margin-bottom:12px;color:var(--ink)}
       </a>
       <nav class="topnav" aria-label="Seccions">
         <span class="links">
-<a class="link" href="residencies.html">Residències</a>
+<a class="link" href="residencies.html">Busca residències</a>
         <a class="link" href="#com-funciona">Com funciona</a>
-        <a class="link" href="#mobil">L’app al mòbil</a>
-        <a class="link" href="#projecte">El projecte</a>
         <a class="link" href="#preguntes">Preguntes</a>
+        <a class="link" href="#projecte">El projecte</a>
         </span>
-        <a class="btn small" href="https://app.tractedigne.cat" rel="noopener">Entra a l’app</a>
+        <a class="btn small" href="https://app.tractedigne.cat" rel="noopener">Registra’t o entra</a>
       </nav>
     </div>
   </header>
@@ -208,12 +211,18 @@ footer.site a.brand{margin-bottom:12px;color:var(--ink)}
           <h1>Defensem el resident<span class="dot">:</span></h1>
           <p class="lead">Tracte Digne guarda cada incidència, cada resposta i cada promesa de la residència. Perquè el teu familiar estigui ben atès, i perquè, quan calgui reclamar, tinguis les proves.</p>
           <div class="actions">
-            <a class="btn" href="https://app.tractedigne.cat" rel="noopener">Entra a l’app</a>
-            <a class="btn ghost" href="https://forms.gle/sc48ZjiA1UgB9bw67" target="_blank" rel="noopener">Vull ser-hi</a>
+            <a class="btn" href="https://app.tractedigne.cat" rel="noopener">Registra’t gratis</a>
+            <a class="btn ghost" href="https://app.tractedigne.cat" rel="noopener">Ja tinc compte: entra</a>
           </div>
+          <ol class="steps" aria-label="Com començar">
+            <li><b>Registra’t</b> amb el correu, sense contrasenya.</li>
+            <li><b>Afegeix la persona</b> que viu a la residència.</li>
+            <li><b>Apunta les incidències</b> amb proves i fes-ne el seguiment.</li>
+          </ol>
           <p class="fine">Ara mateix és gratuït. <a href="#projecte">Un projecte que comença.</a></p>
+          <p class="fine">Després, la pots tenir al mòbil, sense cap botiga:</p>
           <div class="stores"><a class="badge" href="#mobil"><i aria-hidden="true">🤖</i><span><small>Instal·la-la a</small><b>Android</b></span></a><a class="badge" href="#mobil"><i aria-hidden="true">🍎</i><span><small>Instal·la-la a</small><b>iPhone</b></span></a></div>
-          <p class="fine">No cal baixar res d’una botiga. <a href="#mobil">Mira com fer-ho en dos minuts.</a></p>
+          <p class="fine"><a href="#mobil">Mira com instal·lar-la en dos minuts.</a></p>
         </div>
         <article class="promise" aria-label="Exemple de promeses pendents">
           <span class="tag">Promeses pendents</span>
@@ -285,7 +294,7 @@ footer.site a.brand{margin-bottom:12px;color:var(--ink)}
           <div><dt>Nota amb incidències verificades</dt><dd>A més de les ressenyes, una nota de 0 a 10 feta amb incidències verificades, no amb opinions soltes.</dd></div>
           <div><dt>Advocats quan cal</dt><dd>Advocats especialitzats en dret social i sanitari. Quan el mateix problema afecta diverses famílies, portem el cas junts.</dd></div>
         </dl>
-        <p><a class="more" href="https://app.tractedigne.cat" rel="noopener">Entra a l’app</a> · <a class="more" href="#mobil">Com tenir-la al mòbil</a></p>
+        <p><a class="more" href="https://app.tractedigne.cat" rel="noopener">Registra’t o entra</a> · <a class="more" href="#mobil">Com tenir-la al mòbil</a></p>
       </div>
     </section>
 
@@ -298,8 +307,8 @@ footer.site a.brand{margin-bottom:12px;color:var(--ink)}
         <div class="help">
           <div class="help-card">
             <h4>Prova-ho</h4>
-            <p>Entra a l’app, mira com funciona i digue’ns què t’ha semblat clar i què no. És una versió de proves: no hi posis dades reals.</p>
-            <a class="btn ghost" href="https://app.tractedigne.cat" rel="noopener">Entra a l’app</a>
+            <p>Registra’t a l’app, mira com funciona i digue’ns què t’ha semblat clar i què no. És una versió de proves: no hi posis dades reals.</p>
+            <a class="btn ghost" href="https://app.tractedigne.cat" rel="noopener">Registra’t o entra</a>
           </div>
           <div class="help-card">
             <h4>Valora-la i ajuda’ns a millorar-la</h4>
@@ -349,8 +358,8 @@ footer.site a.brand{margin-bottom:12px;color:var(--ink)}
         <a class="brand" href="#web" aria-label="Tracte Digne, inici"><picture class="mark"><img src="logo/marca.png" alt="" width="38" height="37"></picture>Tracte Digne</a>
         <p>Versió de proves, sense dades reals.</p>
       </div>
-      <nav aria-label="Pàgines"><h3>Pàgines:</h3><ul><li><a href="residencies.html">Residències</a></li><li><a href="#com-funciona">Com funciona</a></li><li><a href="#projecte">El projecte</a></li><li><a href="#preguntes">Preguntes</a></li></ul></nav>
-      <nav aria-label="Aplicació"><h3>L’app:</h3><ul><li><a href="https://app.tractedigne.cat" rel="noopener">Entra a l’app</a></li><li><a href="#mobil">L’app al mòbil</a></li><li><a href="https://forms.gle/sc48ZjiA1UgB9bw67" target="_blank" rel="noopener">Respon l’enquesta</a></li></ul></nav>
+      <nav aria-label="Pàgines"><h3>Pàgines:</h3><ul><li><a href="residencies.html">Busca residències</a></li><li><a href="#com-funciona">Com funciona</a></li><li><a href="#projecte">El projecte</a></li><li><a href="#preguntes">Preguntes</a></li></ul></nav>
+      <nav aria-label="Aplicació"><h3>L’app:</h3><ul><li><a href="https://app.tractedigne.cat" rel="noopener">Registra’t o entra</a></li><li><a href="#mobil">L’app al mòbil</a></li><li><a href="https://forms.gle/sc48ZjiA1UgB9bw67" target="_blank" rel="noopener">Respon l’enquesta</a></li></ul></nav>
     </div>
   </footer>
 </div>
