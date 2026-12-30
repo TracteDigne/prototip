@@ -286,7 +286,7 @@ RES.forEach(r => { r.key = (r.nom + " " + r.muni + " " + r.com).normalize("NFD")
 const MIN_REVIEWS = 5;
 // Notes de l’app (només dades agregades de ressenyes publicades). Si no es poden carregar, la web funciona igual, sense notes.
 let NOTES = {};
-const stats = id => { const x = NOTES[id]; return x && x.nota != null ? {n:x.n, avg:Number(x.nota), by:x.aspectes, rec:x.rec} : null; };
+const stats = id => { const x = NOTES[id]; return x && x.nota != null ? {n:x.n, avg:Number(x.nota), by:x.aspectes, rec:x.rec, comiat:x.comiat} : null; };
 fetch(APP + "/api/notes").then(r => r.ok ? r.json() : {}).then(d => { NOTES = d || {}; update(); Object.keys(NOTES).forEach(refreshPin); if(selected && $("#modal").classList.contains("open")) showResidence(selected); }).catch(() => {});
 function starsHTML(v){
   const full = Math.round(v);
@@ -380,7 +380,7 @@ function showResidence(id){
       ${s.n < MIN_REVIEWS ? `<p><span class="pill amber">Nota provisional</span> Amb ${MIN_REVIEWS} ressenyes o més serà definitiva.</p>` : ""}</div>
     </div>
     <h3>Cada aspecte:</h3>
-    <div class="aspects">${ASPECTS.filter(([k]) => s.by[k] != null).map(([k,l]) => `<div class="aspect"><div>${esc(l)} <span>${num(Number(s.by[k]))}</span></div><i><em style="width:${Number(s.by[k])*20}%"></em></i></div>`).join("")}</div>`
+    <div class="aspects">${ASPECTS.filter(([k]) => s.by[k] != null).map(([k,l]) => `<div class="aspect"><div>${esc(l)} <span>${num(Number(s.by[k]))}</span></div><i><em style="width:${Number(s.by[k])*20}%"></em></i></div>`).join("")}</div>${s.comiat ? `<div class="aspects"><div class="aspect"><div>Tracte en els últims dies i en el comiat <span>${num(Number(s.comiat.nota))}</span></div><i><em style="width:${Number(s.comiat.nota)*20}%"></em></i><p class="note">${s.comiat.n===1?"1 família":s.comiat.n+" famílies"}. Aquesta línia no compta a la nota general.</p></div></div>` : ""}`
     : `<div class="empty"><p><b>Encara no té ressenyes.</b> Si hi tens un familiar, o hi vius, pots ser la primera persona a explicar com hi tracten els residents.</p></div>`;
   openModal(`
     <h2 id="modalTitle">${esc(r.nom)}</h2>
