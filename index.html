@@ -66,6 +66,19 @@ h1 .dot,h2 .dot{color:var(--accent)}
   .topnav a.link{display:inline-flex;align-items:center;min-height:44px;font-size:16px}
 }
 @media (min-width:761px){.topnav .links{display:contents}}
+@media (max-width:760px){
+  .topbar{position:static}
+  .topbar .wrap{column-gap:12px}
+  .topnav .links{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+  .topnav a.link{min-height:46px}
+  section.block{padding:52px 0}
+  section.block .wrap>h2{margin-bottom:14px}
+}
+@media (max-width:430px){
+  .topbar .wrap{padding-top:12px}
+  .topnav>.btn{order:2;flex-basis:100%;margin:12px 0 4px;justify-content:center;text-align:center}
+  .topnav .links{padding-top:6px}
+}
 @media (max-width:380px){.topnav .links{gap:4px 8px}.topnav a.link{font-size:15px}.brand{font-size:18px;gap:8px}.topnav>.btn{padding:0 14px}}
 @media (max-width:350px){.topnav .links{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}}
 
